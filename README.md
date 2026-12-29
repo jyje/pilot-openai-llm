@@ -16,3 +16,4 @@ The first local run found that feature and documentation requests could incorrec
 
 - Batch API, 4/4: [Report](batch-api-followup/README.md) · [JSON](batch-api-followup/report.json)
 - Prompt Caching, 4/4: [Report](prompt-caching-followup/README.md) · [JSON](prompt-caching-followup/report.json)
+- Batch input-matched collection, 4/4: [Report](batch-api-resumed/README.md) · [JSON](batch-api-resumed/report.json)
