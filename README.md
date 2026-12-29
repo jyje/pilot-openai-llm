@@ -32,3 +32,29 @@ The [OpenAI live inference workflow](https://github.com/jyje/pilot-openai-llm/ac
 [GitHub Actions](https://github.com/jyje/pilot-openai-llm/actions/workflows/live-verification.yml) runs all 2 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
 The earlier run covered [scheduling inference only](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+### Results from live GPT-6 Luna calls
+
+**01 · Streamed Python function.** The input was `Python으로 1부터 10까지 출력하는 함수 만들어주세요`. The Chat Completions stream returned the following code.
+
+```python
+def print_numbers():
+    for i in range(1, 11):
+        print(i)
+
+print_numbers()
+```
+
+The Responses stream was also checked for reconstruction from text deltas and for a Python function containing `print` and `range(1, 11)`. [Streaming evidence](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-01)
+
+**02 · Scheduling.** The input requires A before B and C finished by minute four, with durations of three, five, and two minutes. The actual output matched the expected order and minimum finish time.
+
+```json
+{"order":["C","A","B"],"finish_minute":10}
+```
+
+The API-provided reasoning summary included this explanation.
+
+> However, if A is before C, A runs from 0-3 and C misses the deadline. It seems the only viable order is C, A, then B, finishing by 10.
+
+**Incomplete evidence sample.** An earlier scheduling CI run requested reasoning summaries three times. The first two attempts did not return a summary. The third did, so the run passed only after both the expected answer and a summary were present. [Scheduling evidence](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-02) · [Earlier three-attempt CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288)

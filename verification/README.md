@@ -58,6 +58,18 @@ All 20 scenarios below passed locally and in GitHub Actions. Each case link open
 - [Separate fresh Batch retry](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52427635560) keeps its own submission and processing history.
 - [First full Prompt Caching CI](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52426963591-1) retains the zero cache reads observed before adding explicit breakpoints. The follow-up confirms cache reuse and changed-suffix writes.
 
+## Representative results
+
+These quotes come from live responses or recorded judgments. The pilot READMEs show representative inputs and outputs for every scenario, with the selected failures and limitations explained alongside them.
+
+| Pilot | Observed success | Observed failure or control |
+|---|---|---|
+| Batch API | `pytest assertion failed` → `quality` | The original case-sensitive ticket check rejected `{"service":"Search","symptom":"Indexing is delayed"}`. |
+| Prompt Caching | The edited quota returned `32 GPUs`, with 1,128 cached tokens read and 1,124 written. | Putting the changing question first produced cache reads of `[0, 0, 0]` while returning the correct region. |
+| Embeddings | `메모리 부족으로 종료` ranked `Inspect OOMKilled memory limits` first at 0.32264. | The registry credentials candidate ranked last at 0.12366. |
+| Decisions API | `Compare three GPU scheduling designs for cost and failure isolation.` → `reasoning` | The first local CSV feature example incorrectly set `needs_reproduction` to `true`. |
+| LLM | `{"order":["C","A","B"],"finish_minute":10}` matched the scheduling answer. | An earlier CI run recorded two attempts without a reasoning summary before receiving one on attempt three. |
+
 ## Evidence and judgments
 
 - **Batch API** submits all 12 requests, records the job transitions, collects result and error files, and checks each returned answer against scenario-specific rules.
