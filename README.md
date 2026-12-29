@@ -11,3 +11,8 @@ The final local run used the listed source commits and all 20 pytest cases.
 ## Initial Decisions issue-triage failure
 
 The first local run found that feature and documentation requests could incorrectly be marked as needing reproduction. The source now applies reproduction checks only to bugs. [Original failed run](decisions-first-run/README.md) · [Original JSON](decisions-first-run/report.json)
+
+## Follow-up runs
+
+- Batch API, 4/4: [Report](batch-api-followup/README.md) · [JSON](batch-api-followup/report.json)
+- Prompt Caching, 4/4: [Report](prompt-caching-followup/README.md) · [JSON](prompt-caching-followup/report.json)
