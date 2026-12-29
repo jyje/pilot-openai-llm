@@ -123,12 +123,13 @@ def assess(case, module, evidence, data):
             matches = (
                 isinstance(ticket, dict)
                 and set(ticket) == {"service", "symptom"}
-                and ticket["service"] == service
+                and isinstance(ticket["service"], str)
+                and ticket["service"].strip().casefold() == service
                 and isinstance(ticket["symptom"], str)
                 and re.search(TICKET_PATTERNS[index], ticket["symptom"], re.IGNORECASE)
             )
             evidence.check(
-                f"{index + 1}. Ticket schema and extracted values",
+                f"{index + 1}. Ticket schema and extracted values (service identifier is case-insensitive)",
                 {
                     "keys": ["service", "symptom"],
                     "service": service,

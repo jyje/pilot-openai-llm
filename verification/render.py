@@ -11,7 +11,10 @@ def code(value):
         if isinstance(value, str)
         else json.dumps(value, ensure_ascii=False, indent=2)
     )
-    return "\n".join("    " + line for line in source.splitlines()) or "    (empty)"
+    return (
+        "\n".join("    " + line if line.strip() else "" for line in source.splitlines())
+        or "    (empty)"
+    )
 
 
 def one_line(value):

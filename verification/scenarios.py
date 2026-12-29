@@ -4,6 +4,7 @@ import ast
 import json
 import re
 from collections import defaultdict
+from uuid import uuid4
 
 from evidence import response_text, summaries
 
@@ -50,14 +51,9 @@ def responses(client, evidence, payload, require_summary=False):
 
 def cache(case, client, module, evidence):
     measured = defaultdict(list)
+    cache_key = f"pilot-verification-{uuid4().hex}"
     for index, (group, prompt, expected) in enumerate(module.prompts(case), start=1):
-        payload = {
-            "model": module.MODEL,
-            "input": prompt,
-            "reasoning": {"effort": "low", "summary": "auto"},
-            "max_output_tokens": 512,
-            "store": False,
-        }
+        payload = module.request_payload(case, group, prompt, cache_key)
         body = responses(client, evidence, payload)
         actual = response_text(body).strip()
         evidence.check(f"{index}. {group} lookup matches", expected, actual)
@@ -80,14 +76,40 @@ def cache(case, client, module, evidence):
             for row in rows
         ),
     )
-    for group, rows in measured.items():
-        counts = [row["cache_read"] for row in rows]
-        matches = [count for count in counts if count is not None]
+    reads = {
+        group: [row["cache_read"] or 0 for row in rows]
+        for group, rows in measured.items()
+    }
+    eligible_groups = {
+        1: ("fixed",),
+        2: ("last",),
+        3: ("long",),
+        4: ("before", "after"),
+    }
+    for group in eligible_groups[case]:
         evidence.check(
-            f"{group}: observed cache-read tokens per request",
-            "Report actual measurements, including misses",
-            counts,
-            len(matches) == len(rows),
+            f"{group}: repeated requests reuse an eligible prefix",
+            "At least one repeated request has nonzero cache reads",
+            reads[group],
+            any(reads[group][1:]),
+        )
+    if case == 2:
+        evidence.check(
+            "Question-first requests change the cacheable prefix",
+            [0, 0, 0],
+            reads["first"],
+        )
+    if case == 3:
+        evidence.check(
+            "Short prompts are below the cacheable length", [0, 0, 0], reads["short"]
+        )
+    if case == 4:
+        after_write = measured["after"][0]["cache_write"] or 0
+        evidence.check(
+            "Edited catalog reuses its unchanged prefix and writes its changed suffix",
+            "Positive cache reads and writes on the first edited request",
+            measured["after"][0],
+            reads["after"][0] > 0 and after_write > 0,
         )
 
 

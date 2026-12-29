@@ -15,7 +15,7 @@ The full run supersedes those coverage gaps by rerunning each repository's compl
 ## Evidence and judgments
 
 - **Batch API** submits all 12 requests, records the job transitions, collects result and error files, and checks each returned answer against scenario-specific rules.
-- **Prompt Caching** checks all lookup answers and records input, cache-read and cache-write counts for every group. Cache hits are observations, including zero reads.
+- **Prompt Caching** checks all lookup answers and requires real cache reads for reusable prefixes. It also checks the question-first and short-prompt controls, and requires an edited catalog to reuse the unchanged prefix and write the changed suffix.
 - **Embeddings** checks the returned index order and expected top-ranked candidate using cosine similarity for every query. The JSON contains the returned vectors as well as their input documents.
 - **Decisions API** checks typed labels, scores, approval and issue-triage rules. The paired benchmark uses the same cases in both endpoints and records status, latency, usage and expected label for each.
 - **LLM** checks that the notebook's Chat Completions stream emits text, checks Responses stream reconstruction and Python structure, and validates the separate scheduling answer and reasoning summary.
