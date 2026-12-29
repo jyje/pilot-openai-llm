@@ -1,0 +1,1316 @@
+{
+  "suite": "llm",
+  "source_commit": "d5c9421687417218a57153b14db1e196fdcc64bc",
+  "harness_commit": "d5c9421687417218a57153b14db1e196fdcc64bc",
+  "environment": "local",
+  "run_id": null,
+  "run_attempt": null,
+  "started_at": "2026-12-29T01:39:53.245248+00:00",
+  "cases": [
+    {
+      "id": "01",
+      "title": "Python function streaming",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/chat/completions",
+          "input": {
+            "model": "gpt-6-luna",
+            "messages": [
+              {
+                "role": "user",
+                "content": "Python으로 1부터 10까지 출력하는 함수 만들어주세요"
+              }
+            ],
+            "stream": true,
+            "stream_options": {
+              "include_usage": true
+            }
+          },
+          "output": {
+            "text": "```python\ndef print_numbers():\n    for number in range(1, 11):\n        print(number)\n\nprint_numbers()\n```",
+            "chunks": [
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": "assistant",
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "```",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "F63VoHKjlvbST9z",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "python",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "T7IitqFRLW3v",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "\n",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "def",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "eJzcIPKaiJ5Ii2K",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " print",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "khqNNnRN1P4h",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "_numbers",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "dhj6bSUgaJ",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "():\n",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "u8ZT3702v0WM4",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "   ",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "CI1lQXu4tr3PfqZ",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " for",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "0myCfuqoZpjbkO",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " number",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "WBbB1cbWhla",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " in",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "XvCIg67XTKXkwlH",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " range",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "xl5Ruak8K4c4",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "(",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "N",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "1",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "s",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": ",",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "E",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " ",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "3",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "11",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "):\n",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "h8TCB9CjpQ1lHJ",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "       ",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "ACJtOZ772Dk",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": " print",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "Ymje4MhEJsZq",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "(number",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "b6FjS5vjAzZ",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": ")\n\n",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "UI9zciVjbnNLo",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "print",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "ArNviVZxPz66F",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "_numbers",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "Yuaa9bKg5i",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "()\n",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "fqG0ThZ2QSkqfH",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": "```",
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": null,
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "QZ2k10YHued19wZ",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [
+                  {
+                    "delta": {
+                      "audio": null,
+                      "content": null,
+                      "function_call": null,
+                      "refusal": null,
+                      "role": null,
+                      "tool_calls": null
+                    },
+                    "index": 0,
+                    "finish_reason": "stop",
+                    "logprobs": null
+                  }
+                ],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "eRHQMpRzF9I4",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": null
+              },
+              {
+                "id": "chatcmpl-F0GTroc1NjrKfeWnoqxxFTARhPM5Y",
+                "choices": [],
+                "created": 1798508395,
+                "model": "gpt-6-luna",
+                "object": "chat.completion.chunk",
+                "moderation": null,
+                "obfuscation": "tZOSx8SV3t",
+                "service_tier": "default",
+                "system_fingerprint": null,
+                "usage": {
+                  "completion_tokens": 29,
+                  "prompt_tokens": 19,
+                  "total_tokens": 48,
+                  "completion_tokens_details": {
+                    "accepted_prediction_tokens": 0,
+                    "audio_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "rejected_prediction_tokens": 0,
+                    "text_tokens": null
+                  },
+                  "prompt_tokens_details": {
+                    "audio_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "cached_tokens": 0,
+                    "image_tokens": null,
+                    "text_tokens": null
+                  }
+                }
+              }
+            ],
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 19,
+              "total_tokens": 48,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0,
+                "text_tokens": null
+              },
+              "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              }
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": null
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Python으로 1부터 10까지 출력하는 함수 만들어주세요",
+            "instructions": "Return a Python function using a loop and range to print 1 through 10.",
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "max_output_tokens": 512,
+            "store": false,
+            "stream": true
+          },
+          "output": {
+            "id": "resp_0769d9aea8769fe5016b330f6c104487d0a40bad1b96bff05c",
+            "access_programs": null,
+            "created_at": 1798508396.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Return a Python function using a loop and range to print 1 through 10.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "msg_0769d9aea8769fe5016b330f6c3ce087d0b4c786e731929db6",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "```python\ndef print_numbers():\n    for i in range(1, 11):\n        print(i)\n```",
+                    "type": "output_text",
+                    "logprobs": [],
+                    "parsed": null
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508396.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 40,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 27,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 67
+            },
+            "user": null,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "not returned",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": null
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Notebook Chat Completions stream returned text",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "rule": "Streamed deltas reconstruct the final text",
+          "expected": "```python\ndef print_numbers():\n    for i in range(1, 11):\n        print(i)\n```",
+          "actual": {
+            "text": "```python\ndef print_numbers():\n    for i in range(1, 11):\n        print(i)\n```",
+            "delta_count": 23
+          },
+          "passed": true
+        },
+        {
+          "rule": "Python has a function, print, and range(1, 11)",
+          "expected": {
+            "function": true,
+            "print": true,
+            "bounds": true
+          },
+          "actual": {
+            "function": true,
+            "print": true,
+            "bounds": true
+          },
+          "passed": true
+        }
+      ],
+      "fixture_input": "question = \"Python으로 1부터 10까지 출력하는 함수 만들어주세요\"\n\nwith client.chat.completions.create(\n    model=model,\n    messages=[{\"role\": \"user\", \"content\": question}],\n    stream=True,\n) as stream:\n    for chunk in stream:\n        if chunk.choices and (text := chunk.choices[0].delta.content):\n            print(text, end=\"\")"
+    },
+    {
+      "id": "02",
+      "title": "Scheduling inference with reasoning summary",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Three jobs share one runner. A takes 3 minutes, B takes 5, and C takes 2. B must run after A, and C must finish by minute 4. Jobs cannot overlap, and the runner starts at minute 0. Find the only valid order and minimum finish time. Return a JSON object with order (an array of job names) and finish_minute (an integer).",
+            "store": false,
+            "reasoning": {
+              "effort": "medium",
+              "summary": "auto"
+            },
+            "text": {
+              "format": {
+                "type": "json_object"
+              }
+            },
+            "max_output_tokens": 1024
+          },
+          "output": {
+            "id": "resp_097a1e770b2de9cd016b330f6c81f487d084e69aa1e8d81fff",
+            "access_programs": null,
+            "created_at": 1798508396.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": null,
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_097a1e770b2de9cd016b330f6ca99087d08e5a93abe035aff9",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw9twbizIl4V1oJj-TEKo9bxV8_m0QFeBcNmVeT6owzB9zuFxdXsrKD-q_7cgMB6tMuYJB2czMTUkCJVWGozMEIWy6Ecji9pRy-Cza1oLaZrN5OcoQcrWVIx1_iTo8CFzhd5BdJDVGqrejjh7RMx6li7pGLAQk64OFplc3Ap_AKRIsbbOoIa6XOmiQW0dLxmhUWk7cqcdoTC3M82MDlIWBoYc2h8y0y_Ydc7S0HJLIgoiMYCPW0r2UlHJGhQv6CqhsBGgUnJCaM-14vPXJo3KdMcQZWA4i3rkAw0Ar4fborJ4Yh8SnsNTUa3NoBdkmcRVhkM5Pf2_m5-8MtGabVaigJ6YNmXbEYjs9xA9npf9wU4hX4q6lg4xNzR5KqTt4iBGD-8_ielP18xIV0hOAJIKBlPK3lu8glYHuEMa-p-qdiNras-Op837tvxjEyGPm91S0fB-wzdMVq0_FurgV5X86GIskHScPDW92PvAAPCh43KexZ2X6UgQ2QxMaehzfXzbQkedMsWDtHwccecNbMkExs7lxRnGA1vx4nalIKLglarNprKa91j6NdhfJNOJ_0hFsYF6-qceuToJC05hOWyfwr9pp5LPONflhzCjV2VoO-lCosh2dx3VI1d2BeZkAPU9bgWXG76O98bmEFS8BFWdKBD1RVZT2Loemtc4N7XcY2p9I6FgbBjiUrDPPVYgHeFPJ0Blt34CryBtMxJM1YHXbcI6lJQWD4ij3Xmns_rdeVm2_xjSVVizZBIRqhHuSU-fnMrcZGOtYuVKedgOD6RK7DbiQNFdpfaajuvwGMoJKWHIdVbO6F3xJF78QKVwFHkRPGOUVCgTNGDj1ow9NxxDvT9Cbm3FK3o7UYYacqMu4NsU4L126iwneleLXvLIDfufLJ_uCaBDoBz58fgQaTa1z4Io5fgPr5-VI_A6j9W__0BEC-PlbDeqJgiLsGNIqVh-5lKIKoqmxpVrApeAwrv2Lzkg8lWnM_GcR_YhLqBTRBDMHsamZPENmbkMsm5PY5qc-Tmf7_7oOleGUIyz8U7XA52Ul1PSITGlvSs0KgZyksZ-4Q_wsIX9CkuQoqq4DihaJ2nfFLAdAUX8y_0cpwnmolUICAvjnbghad6DPwYvqqstn_QGXT-6ZNQnkxaSfvkIX_JjHtxA7ADqRZ7SKl4uquKhNpU-ONsB-d0Ubbn4U0igE8MgTV7HPqhpPlXvK78QvykMXBDpv6bP-ghbu8J90lihnEBDPL0Egv_Q9FRMWb1Pu3TgBbiRFSCv_g_n21_aLeQKM4Xvw6OJSvdmZJI7XiUf2O07J6XuLEAae-x9Wun2V7q8aH19tY3-2i7LoPxbvJF9o0C4too1PPzjvRih6MFZM1AsDWoQAZXycSV8FZ22qdSef1YeVHrlQN7SDHbq8wjr8a_cPHTUvdyyppog2dGkfpCrikKSLAQs658xV48ZPSMzC8H8S-PwhqHXyvC5sE0sx6xsFPhMVXk9VW-89QDL2ZTRwM9gJ6uawS5fD3PPQ6XCl1_wSoXz9TNwjXDh6lkOBvDMeeX2n10VQZmYZHkxUYHhiG8xvCfQn9oqV2NwmxL6A-zsolTELFT4OrY6Guy6EifOCuYn4ODayoR9hvV12rttc_-iveIwvC8iGY_7YuieMoyLUQFieLSd7dHUJqgv46YGEVg9_kw4SKZCFXk_7dGOQB29ROb_c-Ml9oFZuGfICczHXJQWTlSWiWQgkUy46Uv9_pWE_me7V5pqaKCht52UATdXYRTPZlzmbyP13rMT84G1M18nYJEZ4W4TnFXpMNh8pj-fqKj9J4BMIcr-hY8-bLjewLNPfJf8MUpgeyv_d8u0TP2KH4MOthAGdka_1Yf5gTU5M1LuK9oWUihVBp8zPNtTIawIF8eNdCYfJrya8QOc8l0j9-JopG_60az_7mG_i6w8ZeUC-tspPMuOV3Ki-ZXU1a-SH2JI-jwDWP81xvoNm4Uzx8NvxcCHXIoyH60_imDkf-Sh58IuecKSSdUn8W0GzRbgr-XqLtCJPu9_q47_m_8BIxW46OMneFPmOZaoAof8vHAK9F-vuWpjLYHvPRk-kDiHctBlj6lJqCYNBtKsGaWRCshR48OPk64DVlmmVNfXlvPVFrWAFAQxJax6BkdZdTdYu0eL81fVX-SveLg4OQI5xT6HH4D8EHcxa0Zt08ZzelP_UJejFHywKYY7Ye6IqmxRHdwzz7QTSAFgWoq9enF5h-eI89va0liHCuP083h4CCYVtJJ_OnKpWdUV-GLGIguTDVqIyUsHjFt0s8PjjTRL_HlCL5my6-siHKQYdFZWDR8G43WBLF58pchUxo_jumIByUfK9-6XcOvtILKFKXiF-UGa-M4U_YGZNkyHFbMnMfhjNVnZThUMXI6b63l3DaWwZkZNgkqIN_m_MGSGIWFHwTWQ0oEOlNoGZuy746ed2kH8UalC7mM26bUm6fhvQ7GXjP6HKIuIVEar3Hp1RYfc0J4BFyIKv3gGfqBY8xIjJi67y124b2uKxe0n-TNX-BV1VWrBeBLaZP8Asyiba-fhxtEt7dbzMZ5mWdUnq3hgfH7-s7T93OSV_4EahPXIN2D_apATtP2YD3oSZIlZpVQMMTHYudZEGfr1TZ3x-PCPlBsJZO0UePFDFU1mnJqhk51IDRJ6WW3cFxjWnIvbzQv1oWy9qitzdHLNLn0e8A_q-mVoNcH4ZTVz-fauQg2H93f42eUV5SkCVxT1-jFWZbehfs0opLh7KinwfLsKSMy0LjL8WosgyJmYdJTWobb-S8zMII9rA2nvkQNRo-5I0RjQSLpjThlFME4IWrt3-JqKCG5ZEi7V-oXNjsg0OBoNcDXQ9uOkKefCijzxVXEqFkk2xgwwT4lKa9ewNU8OyEqPBrTSBgWB3hYl9SxLbTYj0jpmuhWwNClWg3rgKy9D9rPIc1CbG4MfzQX-pPb65DJhHXNrL_DmVWtQDC77W50Y46MtSwDAkPUtzeNs9HgobscCWXgvKJ3w02Ax9irA9qXEg8ZUNqTn5dCdLdUoDw_-1ruBSYGj-urrPpL0GckBlbBYuFJ6IF-DjoRdjAulJEXO2aEqk_Xrjx3Ithwox07HVX97tcGKFSfXMSXOc_9zbo32TFuLPohBvyGGwQ8nkFiLKOjPRt-Kywdq7ptce7UJvS5OsRbdEJKASRMiqB6PFrAAbArkAgcF1NYZwTd8h6MkimV-hY9Uw_IYN_Ac2UYMyUcK8Sz6RsUkLgQNh3-jpSveHywpUqi_kGFzRg3oxW_bLHDNsKRlF8_nP-HzFHdhCQWDkywPzR7hXUB_ngZqqaGNNdJ_utyMgFaILTnpdEyS9HDE3jq5DMvkxpCSP21wjgYkmr8d8k0BO1add5xKQvtVDGo1_aubxZ5UGXyRX5-oS81ckRYN66sDrKEenGebgM9gPwjcMJEmUyv12-xpyg_u535VaGcRpZfkaNeh7VvOcwc3pTs_poa4HN-YxNyOT-3Xv113S1ucUmgEylrpNgfjXbpI4Pa9sM_VbmI4VaUavKL8ywI10g7dScfxNfcvkstCypQDBHim-joEkP8pZWEioTE2M2h38nblAG-Jb4id53Lm0nFBMWYyd0PezfCW5wrfsIBGzc5oxP4cR44qGNslFRvP9tK8xiIq7SfTws_6p1pGa8xP_EGvGhT_xAqd6DkCQfO0kDIEi4BO1bw6A8kUA9i8MrJfnqSW6BfqEPIMmkGYv721KqB3QWhiaAXzpYmB39i-Tg46Sm8w1ZjXwGx35nloE74Lpl-zUp5hcl9aepFdlyfqxPchvpoY9Z9jCUqGjKBCbE_c_dPyAR2Wn3v2iSJVNs4atLRyCrnrGORtvw_ix8aoKUrPb5ZciStPmLoBskdUbbkkD5V6cbzlKnGIQlKPA00AKNyQx5sVsMM0oZjJQsyzGNL5duCqGp2uy8fHbwk4B3Kj5txQKRDgz4zLX3jz891jBYT",
+                "status": null
+              },
+              {
+                "id": "msg_097a1e770b2de9cd016b330f6dbb5087d0adc516a0eb5b8f56",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "{\"order\":[\"C\",\"A\",\"B\"],\"finish_minute\":10}",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508398.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 1024,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "medium",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "json_object"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 88,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 174,
+              "output_tokens_details": {
+                "reasoning_tokens": 149
+              },
+              "total_tokens": 262
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "not returned",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 1.819
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Three jobs share one runner. A takes 3 minutes, B takes 5, and C takes 2. B must run after A, and C must finish by minute 4. Jobs cannot overlap, and the runner starts at minute 0. Find the only valid order and minimum finish time. Return a JSON object with order (an array of job names) and finish_minute (an integer).",
+            "store": false,
+            "reasoning": {
+              "effort": "medium",
+              "summary": "auto"
+            },
+            "text": {
+              "format": {
+                "type": "json_object"
+              }
+            },
+            "max_output_tokens": 1024
+          },
+          "output": {
+            "id": "resp_0d70d4f78117dc77016b330f6e517c87d0a265f95d5c9329b0",
+            "access_programs": null,
+            "created_at": 1798508398.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": null,
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_0d70d4f78117dc77016b330f6e92ac87d09f32e68a34f53ad3",
+                "summary": [
+                  {
+                    "text": "**Analyzing task precedence**\n\nI need to reason through the task structure with certain constraints. For example, A must come before B (so B follows A), and C can finish within a limit of 4 but can start at 0. This lets me figure out possible orders, like ABC, ACB, CAB. However, only CAB is valid because it respects the completion time constraints. JSON format will be the output; I should keep this structured and clear.",
+                    "type": "summary_text"
+                  }
+                ],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw9w2N7hck9oypXWal2adYIeEsJG1I7piiL9N_QvLc3MjC9xtOItPHpOhiIXPvmQsDnt5m6KEXiCK8P-tGOAQLIvd_I2DBotC3ocFotQDimTl0gDlQQQ5fNE1fm3jplAdflwTorIi2De9K8antLRRfCHzUM9GSH-AUY9KaKjmO53jlqeNejYHAsc4prrb50qU12Fsr0KBerMHng5iVsnMS0kmLneeLALjL5mRO1Yps8YKfw73wv7PB5725-OYO5eJgJUVrd0v2RpI01R7oZDY5wWXLNthy6KIGmIwe6EjdIY3uJQJ-KGMW9CL_iKgfTpfc_fF0koirCdnvnOVdJ3RTJQqc5uNFigW2VEASSqWHIV09bsMiNcL_Adlktbiq503AH1A9hK79IWsZQAfvsxgQyqOahZRX7qB1Xb76yZtYUio41fkOE4xN4ankTRMIjJjDluLZwstiHvRJTBzs1z3BogEqpxFND4HCE2jTxpHdoxAYC4bLTKQFoOAUi4gTIyuPdj5le8KCNmxeSgRN9mW4GabP4XXHluBYzXxF3vxyAzvFP9Hru3UBCiRYovJLGPZbSbqlwu9hjNgkaOi-oHKOrQvlQGUtSQq8dXCcW9_wFxy3HkSrQJC8r6lto7HKmKsnd8MUe-5ZEHeuscpgaC7BLRpKeyuM5ZILHkA1-Djv9cigqDwClWI9P1UTeRjVgDEIZTDNaoXc8zHqsffD2sl6DbtSw1BgWVgIfnDx55TUnEG4MSKpiw0sXonyW-DJHLPa2Ff8JFg6Y67Wwg4i_NFVn58Sy2bJSEVPNDL48ihzsu2vNN655FV8voao5-u3FzGF3upgV0paNwwSx9TlC4m7kprqh0tyZtBe-2R89pI0RGUKstUxrQecLppqjX9cxazKx7SyO09ns6wEZ-ijSnSTURNgLvjGvOgGV3ev5j9iLBVJzbkaaP8y7yie7XUD7AJdawQ2Kl0T5XSIWh_R9Efi6LMsBE1oD_rPiHnxnQNRD9DqveRDNZN-zdG0gfpGWUdqGYYmS69WY5RNEaLtGPQo9Zx8wNoRiSY_l4rzGZrW3cczxNBS-DIE1OagxILTOc72X1fj1FUjym7P1gSnsq9bKgFi4z0VJD0Nr_GDTROUZgQFK5DCB7PETD_QxmbWZZsTFNas91iTqQhC242yB45J-dyHmJBgVEgGBXcyzXGlBLIVl83OKNWG8Fg2X2J2v4uTsPdKktrObpArLlLW8KOAf_Z5JWxMtoREOXeFzKQReyTbbhh1RbddaTIm834wlpda3AP6sDJMTd0kHA0L3G6gJ-0J3JeHDvNjRWzZ_XkF_bViiboZJRqvVyRt_69SDQsnBH8rYjhWMFl3TnoXrgQ2_4OaHyzk-MMkOpWXrVzUny0TcXivLOvnp0APmGRE9zWFFY9NBOyqDB_Z3XNYw2yd6FBn9Wz9JTdrRk9scTqMgGlcHD8tPyhtwz-R0DobhlyblrS7eaNyfg1AwoYrWfMVpMDaSXk9JA-kou95GRfwbqGUDCXIuAg2vOMI-4F8n3-D6GWDqEzVMOQ-movfQ8Y3AUrIkCZjM2akf0cT0H5CI2n4A9SjbeJYBwaDrhMN2kVUSNjw7bw0EJRQIdocmvMhwux7vqPiOzLsixphf1ed-plQjl7dIXQ3dcEQABDUVUnbobsdNTQiqd3LENjXtJLzqvemSALyDYVQQl_IwjJaKl3Up8f6zykDi16qPBbifhIxOiPg8_IColtBrU9hQO6Qm7GLFFypNf5DA8UO7K-i8mCOl-Z7J2GO3GGabNyN1pDq03qqRO4L2wcJ5CTg6YRiLOxqoH_j-WXlQehAe_Pv7YbENzsf7NJqZbVqd4LTUbHOzoYlQvioESG2DURG3VBAgzPgLnu3ARLCat0NztmlYFMRsXXEgIO66-ijoYDqqDaGpvLf8aRq5WzL-fDAS5sj0SNK_aPQv6ZkjkNMZsFOQZmnVOJwDwtOAvDVYZN7U2la6boTvwlZc1q1YqgJqkUx3kLSRxUAGHXzIbOb4aD2I6RC7EDoC9DFBd_b_QB155AVrsZpPKimPu6k5_aXJZWvQb21lxZCeTo2kOh4JNIKwwpFsRuOhNcLPnz-BDgCPEExknVMCSuMNchf9pmLpG6pDUaUyjZXUx0rabEsOKCOOTqZcOBvVhSTy3Fj4u1_yJOqUnm3IR1LacqIvqnmnjS59_ZULQN6945cbAza9a-Z68vQg4D_80G50zUaL-e0bFgFVmXARhTOrQSlULa6Sx6FhsOSUNSZ22DaEQdLpLwo-mjOd-JO86iX936krCYrXnIROGNf1r_uyumT9phurgxq_tT2rl4sDF1QKsPD7ech4tSu_ETEy9dZaivgucLvz-yqRnwdpGQl8en64lvaKcpuo1ibTr_NpMIvMZGb9uHAgb06BZGOIJLN4dygg2TYvyohgJOKT0NMPQJnZ95WccMgg1J0gqTEb2032MhxGjQQvOtwEnk1CS6ipswAGtJIkfeOstaq24j3rDonmRCjFUYElxWLHKA4agyvhvvr99eBWxG08mAQedsFVWbRNrFfk0UkOIs_BCFzNjQzV5xN_RXQ_-eU9DsxfMqfEvx92rM9jc6jgF09JoXff7rLD8sQ2GV7WuwvTWPKYgkjYOvYX_McW8rdECRmdkGgi8R8gldKgdQTq1PuY8qWFJz95lra8DM8hWaFs8TAGSSl_IEGHTBqI7OmbFWZi4fDiYxuULswgK7HgaYk4USQe4kNwUd8NSkhEQHYI8lcVgDkMeaE9YbmTsF6XO5epf8z2Dza-ym2NLwE3a8PBS2M1qny4CK1AG5KetbuGT0mORqPJqlxiQ0fySq4-7JJqFAPELoB4gWi8629zdasP4XlAdUUJXTUpod-AdFqmyt8pHv9BJfQcpsyzodwZZxj3b2Uj5oPHfguxDyp2NsSxsg2qVgeL7K9Z7z12ANoWxyUSkx_2vo2PbIqu4irFt24I5CUKnIkV-8q-sCayyZs7Mi9bSv5tuascHFVGyrbWqPxJcwBTk2BptFKWwrmKGWyFb339Fp5fb94iOCS7asy6OtNqe1A9aKrvtVLHMtWK56ay01Bz53UbbyL1QNv6o5cls-5zm1MJowhvLVnbG_3CL3cO7WbyQ4tOgTWeqG9P-FwuLBBg08jEH-6HKbsvnLNpWQ3u0dfdxWaXKgDzxTBPGqLvj5jGTS9x5yyXHxZl8exVNbd-vSuBvCQHnIBbMBH9OFFFsqIVV1cbEeTl4CpNJ0BtkEFqH4WVZy2UCthXQlyhZuo-BS-KUtofRnhIjF-LPGPXFZugJhh0EKY0ybclhc6DMN43AUMtifRzezjszgTuVyqD_PWZ_xUGEAm0zyElwUM1uH8wqMK5wlQbf9DbU5EY3iZHQbdpx69RlMurtcSQLkhCriA5ClHgjprzj0bNDotQG8zSgH4B7lZJpcjjj3gULTm59eABOJwBJUwdTJJCO4sLDWwzwXyaJo5dEmIas2EiqhMuULbBUAzc_9j6OMSZ-wZsrGN8OPq9b82icsDpfK3puCIAejZbm3BFl77ElyhzfuhzfGvFoZ9id79isOJfoAN1EFRQ-ygL7_TPDOWy68vcMy0_zDcbRlZ2j6_GvHf2zg8s7WllBokoZMGZtGmFEQcU4KAuIRrL3ABULw1rDxNHoPkKe3jy50g==",
+                "status": null
+              },
+              {
+                "id": "msg_0d70d4f78117dc77016b330f704d0c87d0910bc6cd9993fa73",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "{\"order\":[\"C\",\"A\",\"B\"],\"finish_minute\":10}",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508400.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 1024,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "medium",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "json_object"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 88,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 158,
+              "output_tokens_details": {
+                "reasoning_tokens": 133
+              },
+              "total_tokens": 246
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "returned",
+            "summaries": [
+              "**Analyzing task precedence**\n\nI need to reason through the task structure with certain constraints. For example, A must come before B (so B follows A), and C can finish within a limit of 4 but can start at 0. This lets me figure out possible orders, like ABC, ACB, CAB. However, only CAB is valid because it respects the completion time constraints. JSON format will be the output; I should keep this structured and clear."
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 2.464
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Correct schedule and minimum duration",
+          "expected": {
+            "order": [
+              "C",
+              "A",
+              "B"
+            ],
+            "finish_minute": 10
+          },
+          "actual": {
+            "order": [
+              "C",
+              "A",
+              "B"
+            ],
+            "finish_minute": 10
+          },
+          "passed": true
+        },
+        {
+          "rule": "API returned a reasoning summary",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "fixture_input": "Three jobs share one runner. A takes 3 minutes, B takes 5, and C takes 2. B must run after A, and C must finish by minute 4. Jobs cannot overlap, and the runner starts at minute 0. Find the only valid order and minimum finish time. Return a JSON object with order (an array of job names) and finish_minute (an integer)."
+    }
+  ],
+  "finished_at": "2026-12-29T01:40:00.717571+00:00"
+}

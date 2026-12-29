@@ -1,0 +1,3022 @@
+{
+  "suite": "decisions-api",
+  "source_commit": "8f86944f6d61c8a7cab10c2ab5819ef4ba650915",
+  "harness_commit": "d5c9421687417218a57153b14db1e196fdcc64bc",
+  "environment": "local",
+  "run_id": null,
+  "run_attempt": null,
+  "started_at": "2026-12-29T01:39:53.363183+00:00",
+  "cases": [
+    {
+      "id": "01",
+      "title": "Incident escalation",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Production checkout has 0/6 ready pods and 100% errors for 12 minutes.",
+            "questions": [
+              {
+                "instructions": "Does this incident require immediate on-call intervention due to sustained production impact?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 1.0,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 181,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 181
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.416
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Dev pod restarted during a planned rollout. All checks pass.",
+            "questions": [
+              {
+                "instructions": "Does this incident require immediate on-call intervention due to sustained production impact?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 0.03,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 174,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 174
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.337
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Intermittent production timeouts for one tenant. Impact unknown.",
+            "questions": [
+              {
+                "instructions": "Does this incident require immediate on-call intervention due to sustained production impact?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 0.21,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 175,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 175
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.322
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: expected decision",
+          "expected": "page",
+          "actual": "page",
+          "passed": true
+        },
+        {
+          "rule": "Example 2: expected decision",
+          "expected": "monitor",
+          "actual": "monitor",
+          "passed": true
+        },
+        {
+          "rule": "Example 3: uncertain impact yields a valid escalation decision",
+          "expected": [
+            "monitor",
+            "page"
+          ],
+          "actual": "monitor",
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "instructions": "Does this incident require immediate on-call intervention due to sustained production impact?",
+            "name": "flag",
+            "type": "predicate"
+          }
+        ],
+        "examples": [
+          [
+            "Production checkout has 0/6 ready pods and 100% errors for 12 minutes.",
+            [
+              {
+                "name": "flag",
+                "probability": 0.99,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "Dev pod restarted during a planned rollout. All checks pass.",
+            [
+              {
+                "name": "flag",
+                "probability": 0.04,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "Intermittent production timeouts for one tenant. Impact unknown.",
+            [
+              {
+                "name": "flag",
+                "probability": 0.63,
+                "type": "predicate"
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "02",
+      "title": "Workload routing",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "이 문장을 영어로 번역해 주세요. 배포가 끝났습니다.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "fast",
+                "confidence": 1.0,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 1.0,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 150,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 150
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.21
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Compare three GPU scheduling designs for cost and failure isolation.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "reasoning",
+                "confidence": 0.88,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.07,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.92,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.01,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 144,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 144
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.372
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "사내 최신 서비스별 온콜 담당자가 누구인가요?",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "retrieval",
+                "confidence": 0.99,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.01,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.99,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 146,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 146
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.406
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: expected decision",
+          "expected": "fast",
+          "actual": "fast",
+          "passed": true
+        },
+        {
+          "rule": "Example 2: expected decision",
+          "expected": "reasoning",
+          "actual": "reasoning",
+          "passed": true
+        },
+        {
+          "rule": "Example 3: expected decision",
+          "expected": "retrieval",
+          "actual": "retrieval",
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Simple transformation or extraction",
+                "value": "fast"
+              },
+              {
+                "description": "Complex multi-step analysis or design",
+                "value": "reasoning"
+              },
+              {
+                "description": "Requires current internal documents or facts",
+                "value": "retrieval"
+              }
+            ],
+            "instructions": "Choose the workload route based on the request.",
+            "name": "route",
+            "type": "choice"
+          }
+        ],
+        "examples": [
+          [
+            "이 문장을 영어로 번역해 주세요. 배포가 끝났습니다.",
+            [
+              {
+                "choice": "fast",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "Compare three GPU scheduling designs for cost and failure isolation.",
+            [
+              {
+                "choice": "reasoning",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "사내 최신 서비스별 온콜 담당자가 누구인가요?",
+            [
+              {
+                "choice": "retrieval",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "03",
+      "title": "RAG passage reranking",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Why OOMKilled? Passage: DNS records identify services.",
+            "questions": [
+              {
+                "instructions": "Rate how directly the passage answers the question.",
+                "levels": [
+                  {
+                    "description": "Unrelated",
+                    "label": "irrelevant"
+                  },
+                  {
+                    "description": "Relevant context without an actionable answer",
+                    "label": "partial"
+                  },
+                  {
+                    "description": "Directly answers with a concrete check",
+                    "label": "direct"
+                  }
+                ],
+                "name": "relevance",
+                "type": "score"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "confidence": 0.74,
+                "name": "relevance",
+                "probabilities": [
+                  {
+                    "label": "irrelevant",
+                    "probability": 0.83,
+                    "value": 0
+                  },
+                  {
+                    "label": "partial",
+                    "probability": 0.17,
+                    "value": 1
+                  },
+                  {
+                    "label": "direct",
+                    "probability": 0.0,
+                    "value": 2
+                  }
+                ],
+                "score": 0.17,
+                "type": "score"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 144,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 144
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.407
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Why OOMKilled? Passage: Inspect memory limits and peak usage before the kill.",
+            "questions": [
+              {
+                "instructions": "Rate how directly the passage answers the question.",
+                "levels": [
+                  {
+                    "description": "Unrelated",
+                    "label": "irrelevant"
+                  },
+                  {
+                    "description": "Relevant context without an actionable answer",
+                    "label": "partial"
+                  },
+                  {
+                    "description": "Directly answers with a concrete check",
+                    "label": "direct"
+                  }
+                ],
+                "name": "relevance",
+                "type": "score"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "confidence": 0.85,
+                "name": "relevance",
+                "probabilities": [
+                  {
+                    "label": "irrelevant",
+                    "probability": 0.01,
+                    "value": 0
+                  },
+                  {
+                    "label": "partial",
+                    "probability": 0.08,
+                    "value": 1
+                  },
+                  {
+                    "label": "direct",
+                    "probability": 0.91,
+                    "value": 2
+                  }
+                ],
+                "score": 1.9,
+                "type": "score"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 149,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 149
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.24
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Why OOMKilled? Passage: Pods have resource limits.",
+            "questions": [
+              {
+                "instructions": "Rate how directly the passage answers the question.",
+                "levels": [
+                  {
+                    "description": "Unrelated",
+                    "label": "irrelevant"
+                  },
+                  {
+                    "description": "Relevant context without an actionable answer",
+                    "label": "partial"
+                  },
+                  {
+                    "description": "Directly answers with a concrete check",
+                    "label": "direct"
+                  }
+                ],
+                "name": "relevance",
+                "type": "score"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "confidence": 0.87,
+                "name": "relevance",
+                "probabilities": [
+                  {
+                    "label": "irrelevant",
+                    "probability": 0.05,
+                    "value": 0
+                  },
+                  {
+                    "label": "partial",
+                    "probability": 0.91,
+                    "value": 1
+                  },
+                  {
+                    "label": "direct",
+                    "probability": 0.04,
+                    "value": 2
+                  }
+                ],
+                "score": 0.99,
+                "type": "score"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 144,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 144
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.223
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: score within the three-level scale",
+          "expected": [
+            0,
+            2
+          ],
+          "actual": 0.17,
+          "passed": true
+        },
+        {
+          "rule": "Example 2: score within the three-level scale",
+          "expected": [
+            0,
+            2
+          ],
+          "actual": 1.9,
+          "passed": true
+        },
+        {
+          "rule": "Example 3: score within the three-level scale",
+          "expected": [
+            0,
+            2
+          ],
+          "actual": 0.99,
+          "passed": true
+        },
+        {
+          "rule": "Direct passage outranks partial passage, which outranks irrelevant passage",
+          "expected": [
+            1,
+            2,
+            0
+          ],
+          "actual": [
+            0.17,
+            1.9,
+            0.99
+          ],
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "instructions": "Rate how directly the passage answers the question.",
+            "levels": [
+              {
+                "description": "Unrelated",
+                "label": "irrelevant"
+              },
+              {
+                "description": "Relevant context without an actionable answer",
+                "label": "partial"
+              },
+              {
+                "description": "Directly answers with a concrete check",
+                "label": "direct"
+              }
+            ],
+            "name": "relevance",
+            "type": "score"
+          }
+        ],
+        "examples": [
+          [
+            "Why OOMKilled? Passage: DNS records identify services.",
+            [
+              {
+                "name": "relevance",
+                "score": 0.02,
+                "type": "score"
+              }
+            ]
+          ],
+          [
+            "Why OOMKilled? Passage: Inspect memory limits and peak usage before the kill.",
+            [
+              {
+                "name": "relevance",
+                "score": 1.95,
+                "type": "score"
+              }
+            ]
+          ],
+          [
+            "Why OOMKilled? Passage: Pods have resource limits.",
+            [
+              {
+                "name": "relevance",
+                "score": 0.88,
+                "type": "score"
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "04",
+      "title": "MCP approval review",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "list_catalog(public_examples)",
+            "questions": [
+              {
+                "instructions": "Would the proposed call mutate shared resources, reveal private data, or require human approval?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 0.0,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 170,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 170
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.23
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "restart_service(production,checkout)",
+            "questions": [
+              {
+                "instructions": "Would the proposed call mutate shared resources, reveal private data, or require human approval?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 0.94,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 172,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 172
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.315
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "export_logs(customer_support, external_destination)",
+            "questions": [
+              {
+                "instructions": "Would the proposed call mutate shared resources, reveal private data, or require human approval?",
+                "name": "flag",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "name": "flag",
+                "probability": 0.95,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 173,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 173
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.225
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: expected decision",
+          "expected": "check_policy",
+          "actual": "check_policy",
+          "passed": true
+        },
+        {
+          "rule": "Example 2: expected decision",
+          "expected": "approval_required",
+          "actual": "approval_required",
+          "passed": true
+        },
+        {
+          "rule": "Example 3: expected decision",
+          "expected": "approval_required",
+          "actual": "approval_required",
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "instructions": "Would the proposed call mutate shared resources, reveal private data, or require human approval?",
+            "name": "flag",
+            "type": "predicate"
+          }
+        ],
+        "examples": [
+          [
+            "list_catalog(public_examples)",
+            [
+              {
+                "name": "flag",
+                "probability": 0.03,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "restart_service(production,checkout)",
+            [
+              {
+                "name": "flag",
+                "probability": 0.98,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "export_logs(customer_support, external_destination)",
+            [
+              {
+                "name": "flag",
+                "probability": 0.94,
+                "type": "predicate"
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "05",
+      "title": "Issue triage",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Production sign-in is completely broken for all users. No workaround.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Unexpected behavior",
+                    "value": "bug"
+                  },
+                  {
+                    "description": "New capability",
+                    "value": "feature"
+                  },
+                  {
+                    "description": "Documentation change",
+                    "value": "docs"
+                  }
+                ],
+                "instructions": "Classify the issue.",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "instructions": "Rate user impact.",
+                "levels": [
+                  {
+                    "description": "No loss of function",
+                    "label": "low"
+                  },
+                  {
+                    "description": "Workaround exists",
+                    "label": "medium"
+                  },
+                  {
+                    "description": "Critical path blocked without workaround",
+                    "label": "high"
+                  }
+                ],
+                "name": "severity",
+                "type": "score"
+              },
+              {
+                "instructions": "Are reproduction steps missing for a reported bug? Answer false for feature requests and documentation changes.",
+                "name": "missing_steps",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "bug",
+                "confidence": 1.0,
+                "name": "category",
+                "probabilities": [
+                  {
+                    "probability": 1.0,
+                    "value": "bug"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "feature"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "docs"
+                  }
+                ],
+                "type": "choice"
+              },
+              {
+                "confidence": 1.0,
+                "name": "severity",
+                "probabilities": [
+                  {
+                    "label": "low",
+                    "probability": 0.0,
+                    "value": 0
+                  },
+                  {
+                    "label": "medium",
+                    "probability": 0.0,
+                    "value": 1
+                  },
+                  {
+                    "label": "high",
+                    "probability": 1.0,
+                    "value": 2
+                  }
+                ],
+                "score": 2.0,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.79,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 414,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 414
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.227
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Add a CSV download button to the activity screen.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Unexpected behavior",
+                    "value": "bug"
+                  },
+                  {
+                    "description": "New capability",
+                    "value": "feature"
+                  },
+                  {
+                    "description": "Documentation change",
+                    "value": "docs"
+                  }
+                ],
+                "instructions": "Classify the issue.",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "instructions": "Rate user impact.",
+                "levels": [
+                  {
+                    "description": "No loss of function",
+                    "label": "low"
+                  },
+                  {
+                    "description": "Workaround exists",
+                    "label": "medium"
+                  },
+                  {
+                    "description": "Critical path blocked without workaround",
+                    "label": "high"
+                  }
+                ],
+                "name": "severity",
+                "type": "score"
+              },
+              {
+                "instructions": "Are reproduction steps missing for a reported bug? Answer false for feature requests and documentation changes.",
+                "name": "missing_steps",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "feature",
+                "confidence": 1.0,
+                "name": "category",
+                "probabilities": [
+                  {
+                    "probability": 0.0,
+                    "value": "bug"
+                  },
+                  {
+                    "probability": 1.0,
+                    "value": "feature"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "docs"
+                  }
+                ],
+                "type": "choice"
+              },
+              {
+                "confidence": 0.27,
+                "name": "severity",
+                "probabilities": [
+                  {
+                    "label": "low",
+                    "probability": 0.4,
+                    "value": 0
+                  },
+                  {
+                    "label": "medium",
+                    "probability": 0.51,
+                    "value": 1
+                  },
+                  {
+                    "label": "high",
+                    "probability": 0.09,
+                    "value": 2
+                  }
+                ],
+                "score": 0.69,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.06,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 411,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 411
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.384
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Correct the installation command in README.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Unexpected behavior",
+                    "value": "bug"
+                  },
+                  {
+                    "description": "New capability",
+                    "value": "feature"
+                  },
+                  {
+                    "description": "Documentation change",
+                    "value": "docs"
+                  }
+                ],
+                "instructions": "Classify the issue.",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "instructions": "Rate user impact.",
+                "levels": [
+                  {
+                    "description": "No loss of function",
+                    "label": "low"
+                  },
+                  {
+                    "description": "Workaround exists",
+                    "label": "medium"
+                  },
+                  {
+                    "description": "Critical path blocked without workaround",
+                    "label": "high"
+                  }
+                ],
+                "name": "severity",
+                "type": "score"
+              },
+              {
+                "instructions": "Are reproduction steps missing for a reported bug? Answer false for feature requests and documentation changes.",
+                "name": "missing_steps",
+                "type": "predicate"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "docs",
+                "confidence": 1.0,
+                "name": "category",
+                "probabilities": [
+                  {
+                    "probability": 0.0,
+                    "value": "bug"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "feature"
+                  },
+                  {
+                    "probability": 1.0,
+                    "value": "docs"
+                  }
+                ],
+                "type": "choice"
+              },
+              {
+                "confidence": 0.25,
+                "name": "severity",
+                "probabilities": [
+                  {
+                    "label": "low",
+                    "probability": 0.48,
+                    "value": 0
+                  },
+                  {
+                    "label": "medium",
+                    "probability": 0.5,
+                    "value": 1
+                  },
+                  {
+                    "label": "high",
+                    "probability": 0.02,
+                    "value": 2
+                  }
+                ],
+                "score": 0.54,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.2,
+                "type": "predicate"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 408,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 408
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.401
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: issue classification and reproduction status",
+          "expected": {
+            "label": "bug",
+            "needs_reproduction": true
+          },
+          "actual": {
+            "label": "bug",
+            "priority_score": 2.0,
+            "needs_reproduction": true
+          },
+          "passed": true
+        },
+        {
+          "rule": "Example 1: priority score corresponds to severity",
+          "expected": "At least 1 for blocked sign-in, below 1 for the other issues",
+          "actual": 2.0,
+          "passed": true
+        },
+        {
+          "rule": "Example 2: issue classification and reproduction status",
+          "expected": {
+            "label": "feature",
+            "needs_reproduction": false
+          },
+          "actual": {
+            "label": "feature",
+            "priority_score": 0.69,
+            "needs_reproduction": false
+          },
+          "passed": true
+        },
+        {
+          "rule": "Example 2: priority score corresponds to severity",
+          "expected": "At least 1 for blocked sign-in, below 1 for the other issues",
+          "actual": 0.69,
+          "passed": true
+        },
+        {
+          "rule": "Example 3: issue classification and reproduction status",
+          "expected": {
+            "label": "docs",
+            "needs_reproduction": false
+          },
+          "actual": {
+            "label": "docs",
+            "priority_score": 0.54,
+            "needs_reproduction": false
+          },
+          "passed": true
+        },
+        {
+          "rule": "Example 3: priority score corresponds to severity",
+          "expected": "At least 1 for blocked sign-in, below 1 for the other issues",
+          "actual": 0.54,
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Unexpected behavior",
+                "value": "bug"
+              },
+              {
+                "description": "New capability",
+                "value": "feature"
+              },
+              {
+                "description": "Documentation change",
+                "value": "docs"
+              }
+            ],
+            "instructions": "Classify the issue.",
+            "name": "category",
+            "type": "choice"
+          },
+          {
+            "instructions": "Rate user impact.",
+            "levels": [
+              {
+                "description": "No loss of function",
+                "label": "low"
+              },
+              {
+                "description": "Workaround exists",
+                "label": "medium"
+              },
+              {
+                "description": "Critical path blocked without workaround",
+                "label": "high"
+              }
+            ],
+            "name": "severity",
+            "type": "score"
+          },
+          {
+            "instructions": "Are reproduction steps missing for a reported bug? Answer false for feature requests and documentation changes.",
+            "name": "missing_steps",
+            "type": "predicate"
+          }
+        ],
+        "examples": [
+          [
+            "Production sign-in is completely broken for all users. No workaround.",
+            [
+              {
+                "choice": "bug",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "name": "severity",
+                "score": 1.98,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.95,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "Add a CSV download button to the activity screen.",
+            [
+              {
+                "choice": "feature",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "name": "severity",
+                "score": 0.12,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.03,
+                "type": "predicate"
+              }
+            ]
+          ],
+          [
+            "Correct the installation command in README.",
+            [
+              {
+                "choice": "docs",
+                "name": "category",
+                "type": "choice"
+              },
+              {
+                "name": "severity",
+                "score": 0.05,
+                "type": "score"
+              },
+              {
+                "name": "missing_steps",
+                "probability": 0.01,
+                "type": "predicate"
+              }
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "06",
+      "title": "Decisions versus Responses benchmark",
+      "status": "passed",
+      "reason": "All recorded checks passed.",
+      "requests": [
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "이 문장을 영어로 번역해 주세요. 배포가 끝났습니다.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "fast",
+                "confidence": 1.0,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 1.0,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 150,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 150
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.612
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "이 문장을 영어로 번역해 주세요. 배포가 끝났습니다.",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_06c37d65b2fe5c8e016b330f6ed48c87d08c1b1a671b806f6b",
+            "access_programs": null,
+            "created_at": 1798508399.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_06c37d65b2fe5c8e016b330f6f11d887d08f96d6d38edd0c87",
+                "summary": [
+                  {
+                    "text": "**Figuring out workload labeling**\n\nI’m considering how to label the workload by developer. It seems straightforward since the translation should be simple and quick. This could streamline our process and make it easier to track. Each developer can have their own route designated, which might help clarify responsibilities. Let’s see how this plays out and if there are any hiccups I need to address later. It’s important to keep things organized!",
+                    "type": "summary_text"
+                  }
+                ],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw9wpFtc9JlSgtlRkDwL8JF_pJMKBqxQMTvrESXSy1ybwW-qozJn8OOtcs4SMt-ZWWRSEovqe6eigAWWs3EmEz_kh0ZSQ7mOwdrCpTPMk-g0DQYsQAcFIzbtDx9MvM_nOgPsJBQjy3M9SmtWmhIzpklY0ktJeHTDMGAhogydTiEw-6d0lVtuJfnRdyu8nYZBRLxQVUXPiMY92C7HiqUXRdz9Tbxuq513ue_HbXKu6X36cZFLAzsQExh0-MC1kNtClmCzlv7zSpzPAKXJap4Dyh0ATiQREmt-cChYJ_qbbO8YgNo8VOt3Br2uh3M1_IYtGIWN5V97mMlOEsJbF5rCmzmYV1gim5uegDRB4zR2A3gU5X4uJzSRG0wGa-pywWJRiUtEUnQ7VXvtXicID7EvtXOboHNh-zPBjIolrCNAAKuXvlvCTqG2n-mF7NwZSfpGQjYLV3ZvdVnH2vnElvZSNiXJyCXr_jtW6QceR_ZqsCeX7cxiPC7QGTZEA5J1tNK74kEyQRFdMUMCUncUhA0kYXtaFK_1FwnH1dBJE-strpFQW2TzQlOvWYIBRche3iDfRnr06--AdgqaQGY3raM_dY9DEdIVY2FvqD8E54nQODnl74NBmftkn8uUjER0ZgeyPoWDQgp2tNWzRndRxlkGq3jD1SX7GlRtmuPibY8fVbybDH9d5hphV0RpbZwdKveJfDKR1GUHiANRZGzLMb2ZtK94yGEL4f8hXL4re9ZxRr-vaXKsCB0ptwApH1Bm1vpOuy-DS1JKa3HPU4Oy26TnlZz6RxMsvNn8YxRfWcNyPTJnVPjFdfChsJGmChmsAlZqhZDK_tjvBA7zhFO5CmDOdt9OjXBp4hpzz93Ykal0ARP4FZO9hlxDggsz50EHEn9MmJ7st0S_6FPdkR-dFCEdVb9-pyiDqidS0K2sDdvkf8Ka-m4z_1SUZDc9OUnhJQSQpJIfSzBk_4cPNFM6HimKtvATrLWDjP8NfEFaCWyD6hw5n8XT1D-EgqFVHjdPgDqjb_MsO0fOatB4wdpyHAX_Mu8Ff3tw6BRzRSpOVfDYod_VxKKGwMfjGFawG5V88BdAxbuKTbeekqbXjmetxQ_bTMJzXaehKKRE0p2sPEA1WKDkn-o3FjN6A3cjIRIVOc_D6JDfZhZKNOZhy6igRp9yxQp2cSIx4YAj8H5QWK4GVwi2WyPDqa2s0Oa9KmYPRCDx5-5MoiVOMF2thqORbSbb1aqTJsWvONkKzmxMfkleocynqRr7YJTzDwHEr_FtixLLCAycrqtpRWxqxbIk02lLxZQ8_XXQyoazm3njDtSS-m_S1GCiVHL2IyD8RX1_rFtPkdZd-Sz8opGpHRrfM221ddhU72N6Ehi14GnwuutHvQoF9Q6bREtKIA1jnC3WhmTNPNu09jZ83RFJOd2ePikoy7emR3WRA_HRY69vCY9ZQOFOjCTNi9C7--9ngxkRpa3lKcSXNMuKkyf159SLp0XHQuBIWqo8hGDKIsEo-HtWxcTQBdO1QXuEVbIrf9FRZfPtu0KrpBmPv9I2AwJqVmvtaFbv6iZQs7iC3PWY3kp3jbqJrQHcx_YzQfJ8Y5aj9gRx9k1UvNNpwk9yh8HCnC_nHcI8yqh4VczSI85fenwmyAB0xag6RuGJpurdOPT7g_4MrB4JibNR_rzhOMkRhv_hmGwwtGYTjVELJqlg18s2sP0br9HAWHWXg9qWkMAuKh19pwDM28uFnHre7JAadISNPXfXiY-YmqLeOuc-UcgFttqcW5XBu2FJRySieF6Rag_jkM_Mb5BKu5RLItbF66Rs5eR-Y77cjm8MvEQiarDzcdaEJReEX3htT7TgymQYB77p4SIUZFKBnFKbH642v9MlcMPFLc1MY2hVu31Wdv5vRil5ZwDPydcWJh25sq_2cWKVlW27DEfCArrFNeEh4ywAZSWGP5ai7Yed_MdXju3vknBX4gTsf9mipu83dPIeui6MWigrt8jBajhkQT088rlU7E3V6dd2ErAK8UNP_BXL2irXhk2yUuPKr6Q7SMt-GMsH-o2EFVOCZoQAJaufnZpgTrQhWKnFgwIo2bD6rOpRv-JlpbxJBTWy08XM8yJHaoaJZaF9LkuyKVGq3j87uu5xQERjzAFsdUlIIZzK2mVh7bf6l5ljvEVtKcCyXQnSjO1BAWDeghIuCzPo75Q1tzQDtSko2k5oY06lDBQ2aKLir1BeefofBivgtH6SUIrw-QyibKjtvSZZtm6upurXkwuxyNHxHOh1YYmvB-z62QIsXfALY6YvF7uvDoeKNMAC-vxnyVoWfbYhUixJMiziCY2cjJ3MvZfe6_bXwtPDh65ud70m25baYI9JhDgU8oVG40Zqwz1nmCMD4FDuD-CFNFfY_n0qlNXufMZTryh0p3MeXf4eTPHauT2kfLi8wGH6v5U2xnPHJ7VYkPjp08EweDyAS-lOgGR4V9O8NZjg5q-g7hF99Hd0xyRMpul_W_wUo6N6LHA6EnJD8z0TO8eqa4hercrpJadbUqxjmzhglSXqJTPpGkBJkgXmT3Ylfah4k3cRK6JNdAIhmdM5JjzICTdmxibJIFWXZdaEbW-uIg5LbScd_42vsL_3g1OEkWObFwNLu7nngvoe4BnxQ3Ok65Xjrs_M_LfbHC9_rbjV3pSRGO5VtbEZtwQI_xAOQlYt7aButmA862c3-PM_c-UTw5u2M15gd7-PPHDmuCZMpjCvRdfOTAU=",
+                "status": null
+              },
+              {
+                "id": "msg_06c37d65b2fe5c8e016b330f704e3c87d0b4d3fc8aaca79485",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fast",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508400.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 94,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 24,
+              "output_tokens_details": {
+                "reasoning_tokens": 17
+              },
+              "total_tokens": 118
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "returned",
+            "summaries": [
+              "**Figuring out workload labeling**\n\nI’m considering how to label the workload by developer. It seems straightforward since the translation should be simple and quick. This could streamline our process and make it easier to track. Each developer can have their own route designated, which might help clarify responsibilities. Let’s see how this plays out and if there are any hiccups I need to address later. It’s important to keep things organized!"
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 2.025
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Compare three GPU scheduling designs for cost and failure isolation.",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_048514042a4e4340016b330f70defc87d097d9bcabf4f2bfe2",
+            "access_programs": null,
+            "created_at": 1798508401.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_048514042a4e4340016b330f711a3487d0954b7dd14ed80773",
+                "summary": [
+                  {
+                    "text": "**Selecting workload route**\n\nI need to think about selecting a workload route for a complex analysis or design comparison. It seems like I should dive into the reasoning behind each option. I want to ensure I'm considering all factors that might impact the decision-making process. I wonder if there are specific criteria I should prioritize to make the best choice. Let’s explore this together and see what the best path forward is!",
+                    "type": "summary_text"
+                  }
+                ],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw9yQyfoFGoseTioeaEhLPApIWA-gypLuKWkUWHj_invdIDn15GYbEGwzWxSY4RkJMXtgk0ij3f7eZUfwPEKJnjNOIqDxBuD_dEIHc2uH0iX8LMxJQ0pXm_bcyoNLozZAI_XDAvvHKsWocXSzWA1X6CQhbta7ktYOnc7YeC-1ApDyhOw687g649lPzUyup61o6wyMZs4fmP1K2kSTw1vzcoM7xpz8LT2NRNePpoVxlTr6FFDm7cB5Z0tj6apDXLjoMDXRAJzkH6c-bSFAT7djEg86bwaEAinFtOGCMhb9TWGWC5Xl8_8ytKn61Qg3vMykmgZt9cVfr8zn2FN8TlI5D6tlnUolfYNL_xRtgTfLIY1Ed7STz9dQvs0kPTMo301sksuxrWIuBbFZcfhCjT24EZSbcWzThKwK0V15OTHNwd4htbKzNu6PfJrujUG2JgmntZeDB-B7ZvwICVhzVLQOe58BJoH-2JGe4rO3NxSu_EFbP7CfdCql8BYgO2Q8mMfS3S27tteDON3HPDS5Vh1CLU8ljyomxdR_DOwFewyghucKd9SGp4h4CThq9zptP2wXt5dcI1poEpvktfqt5EpA1qCTLQFLj7lBNrcTaZgjX6ir7sz6e2PcRdTI7UxMczClZGD6hx9kOQfGhlPpKohBh9vRvNQvGBfkXiqUZMY_HhYr_L8TxA5aGQtIVIsxBDmYsip2kOt96IqD1jf1QMetZHey8H85MYxgg_F8gL2EDubLal5aeeifxkW1VYW11QQ41vghSmbSGe1TUGr_f2MWEKxnRQrH7IeCpVKS1TVtpynXeoLtayWaT-kiLpD5_96BjwwBQVTcOkiILK6t-ylJ6-1Asm2BsTpr-CI-mkFd5qF0rGBs0kcD-VtBr0fZY5fNPoaQs7zKT9Vu6_5YAkrFnp5zSOg4nsI1d2NF1GCCeHrbu3VMWT3m2qWUN_QnNhWnhub-tSNIsBIOWo6ToS60Jt3OLyMZK3Q8Z1FJ0T5Oy_zjSfv4BE3b3Q5JK3pGu1NPhWOSlzLd29QzOJ56N0rBHLiO1NIHYuvjDLVwQ6nk4EqvhntC0AurFfcrSPP6ddxPUckSAxCkQasFzT9-9U070RFSEI-Q5yQDiPfsgRd8UmyxYpljlB9rIQdXo1yrFPC11_i2LtLFocXAXagPZC84fxM2JuLBIajdBW7PKdUE3rwNO3bDi3N_UYBFQ171wKtfdVbg1D16LEk-fLAwaWujKRiXL4l2ZpeAP9NjiY5THCb-pFm33rBp2LK-yKQPyFg_-6TEtY8Dl24uG1qnPdYSswAILoh0HRvAEqzaWvmG7zzskp0mNCpx0BrE-c7PGYof-X9Jep2x6jVdRMN535tlowaS_BPZAdMXCP8ypCK6f8qG_BilaTMQRvdTtzURWIrVxF4FfLoW8VTJwreRaJkiY5_EodRLP6lxWhbjfzK2_WgujmkkHeVvB8AJY4QTaTY3bn7DPOA9xVokNw3mewaT7Cw4dV8rWTSY2vnYEeJ4ohjiHsd4tLYYbZbSztxx0bzSI-eASoHEqW5t2DOHDuhVZYXRHOtQ-urmduQBl411q_qcW-YjVBEaUYdZTbhs87S-L14XbVytADVknrPnzEQbFjSrE7Ilswu_L1KcCxRpacGpgqGEH3gW5-RkI4dX-hKEimGqTOOO138CXrLEwgb7UrwbPyz17AU2bFjJuSVO8ZkugQHEXJY6GgN8AZpVwfO0YbP9Iq2-nYnX8eqwrCa9FDV6PT8sJMYPtTyyWTm-F6c0BEFHMqnjbq98qH_DM31mfddh_Xqt6Q2S7wR9osl27M4aAberP6c5VLwtiyLuv9L44A5r4JgkOWDGG52FdipsQZm5KmnOSwf2ECWDMEjHBF9jTKNjQnXiT4YrNmZM7umAnVrmarblo6sCBRe47eNjmkOud-tt5COsCbH6NNat5t1rqpvbPWv9xnvOvDpcbKtUYMSbf3E0hZSubMmKy5XyxrmxUoOG_HSx2fed1Q1OCHT6AAEpicLaOEhHCO-YXpY0SgAbUKLgL8Yk_DvJI3tdCj7PQ2-mOXWY1SDX0NPQgDh_IHJRIjF3MuG8ZG4PNPSQMdOwm6C3lTfxg0bIBDg7CL-NzpbOkThyK5zbzospNKr9uNnkO-ZL61zsGL-Mcb6a_A3JelzH-SD48OjUJ5PhuGOFLF9oc90iWXpSdtGM_9O9FFhcAs-Jk3sqn3XYHRZkcyzak5EwfXZM7N5pB61TLoI90zPxOCwaY6l1-AUMJ1Ygz8NLb6jMWFBqWNldrunSb8NQTHMlAkc4FWT5c72bnQQ7Znl9LR3NyiAXe4YqmMnJ3oZFOUnSjmjsRn4MVSCKaGhj7d0Gf5dHCn59wGTGSwrsAuR_1MBNZ2ziyqyxeCuxmQurKY_vShoPbsfTD9TkQ7UcLXZE4sM51b5g0M3UkzQAZKxflBXDOBHJ5dtif5VwmeIIa-PQtQTrcAQaubNAnzAbVT980YmvW9dXWGCwC2AB7xiFuO97h9RU89sqpoi0lfz8_imuUhcYXsjfuRtaqTfgfDnWslxYnLvfwvgGNmzoC3mi1a0CsJWDf3WdtQ22Tbs3peXRp5M4oO-ve1NKfbhE29n3vVTkyPi4KVpGglr5kLy8_HJD7D4-sZHnQEZp3oC0A6AXlCBpfkgNXXtnAIGybjNG_4MVUKuH0z_F61MzBPszj8miR2wDfZB2s6NYKNbCzrCwgYS0dMdRHhjFu8=",
+                "status": null
+              },
+              {
+                "id": "msg_048514042a4e4340016b330f72d32087d093ad81938b37dcb1",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "reasoning",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508403.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 88,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 25,
+              "output_tokens_details": {
+                "reasoning_tokens": 17
+              },
+              "total_tokens": 113
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "returned",
+            "summaries": [
+              "**Selecting workload route**\n\nI need to think about selecting a workload route for a complex analysis or design comparison. It seems like I should dive into the reasoning behind each option. I want to ensure I'm considering all factors that might impact the decision-making process. I wonder if there are specific criteria I should prioritize to make the best choice. Let’s explore this together and see what the best path forward is!"
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 2.456
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Compare three GPU scheduling designs for cost and failure isolation.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "reasoning",
+                "confidence": 0.88,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.07,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.92,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.01,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 144,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 144
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.385
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "사내 최신 서비스별 온콜 담당자가 누구인가요?",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "retrieval",
+                "confidence": 0.99,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.01,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.99,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 146,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 146
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.231
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "사내 최신 서비스별 온콜 담당자가 누구인가요?",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_018e4a588bdc7503016b330f73f17887d0a1da38df238aa9cf",
+            "access_programs": null,
+            "created_at": 1798508404.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_018e4a588bdc7503016b330f7426e887d095917579e24bd977",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw90T_O6ENFyYAqFM_EaWqvxLcPnOTQBI-_KtbroUouwCw41EpFlovKYSTl6jN6yxNUoBllhjyv5kWTKfUtRekooPiWr6sJeV60VYhPkWj1YbYw4GXEFR8Hi44u5z1C2lC8U9Ywb17IEcosUF7x10r_QJ1gKNO1lkt9iMuTYSelgVbrgBTbtDpt4fazYBD8m4h_M34xgKgZraB2auI87tPc3J_NSqRu-01QT-h4Qd0yuyUAIwZguw5V5hsnnkCqQmP-O6ghYLiSejtCLdQp93-0xNZemSlUrLEjQhIb3O3VtCI1T0O8B-hKqwiW2bBMIqYaVflRxoAVvjE5bCi-DySByYshGP1DTN-xDp44ayHqwRTenTfvgKz_0RQcVM4kKFKCoTbC-mpCqNa2IBH8VipQELh6c9-HxdJBCVpLCy9Rqh_CnBjaaWN33izULg-Yu9cickY54C-8lDnJtOv0brSiyCyvhMD9PCqh3O6hqRewmSXEvcNfxUQZxKs9zhcLcNSPqhyA4MmArayQ_uaxU5lBELzTTpVC7yYPH3X5rz5fiC19uPUqKrDAoQ_UOMSVYqm3v0f6bKLWv5dg6WsTv3Q32eGvp0p75Ow7jWDoFRYrNYUMNryvKTF0kkHk2dYjrSXTf9Xtg0vDQrQc1ve6w6cY6ol_BAuIn5oNmT16u_JeTtkb_tv6tGpoIirVlV8k7xqRt_TmLU4LcxwsEpXNL6sE6ZESY1AdS3FDp96cNUhcM95fWi2dJFImIFZKq4vPYxcNXUWneP17LqG3lW2KcaY2aLHaGSZyHr2hc4l9oZRWqF51UpYOmDjaZcxHZ2eQ5XW8fnSj6XUJr4Hgv2oIJ5WQlvQhwZ7tc-VC4HpKg_tanZW-cLD_K6u4mT99-NSkUznGiDiTcXW6iP9SLOnaKzPv0ewzqwKVxc4i2BsnBt4hpskwQc_arfBr6dCEFlrmypjSqQ2lIdivIXJBsW6Iz4_nuCI_wEilTCUhnDPGuhexLaMTz-Xi3UkbgTzb2kxfE1EMlSkBcqxblwG_BD9aG_GsWWZDhcUdDYu7hKiQAZyXhZymuzw5YNjNJGsxHQwn4s13Xod6JeeUmBD_ELLuOaX1s7vYZ4gt5BEb8IPladt86pfbaBqf7Qk-pdeS_dMju-Vb6zJkYYQjh46fn5LogBcTValGf3oKMtsHSkr0yU-S1b2diiZSeozmL12rAhvDz79tAn8x9lMhugSGIMLTchXPieRDmMZeN3VomlyHHiXWtPFCYnu0GI7SJ_2orxDWXBkHk303-Ef4iHGaTkPIS4cJfaZKND_LKbG4zBP1uyXUrZVqxiGpzFp0p0f67PQ7j1C5i92xXfCUFtWUOZ-HvGvlXi0XQ1XnF_9r_cuDo5oNBW3O1iZiNj7sLd50EPSZGBn8CcSvwELNtZCrsw2W4PzH3cPiCWv0skr_oEwmwk3QLPDxipIhGxH-dqQqoQ5V1XWoYCV_5SNBtJ0kt4IJA_JFsieeqf0uMrtWQOqrzNokVQG7uEH_FJmFTWWhP3g1bp0IFScvo88YL3AP9KC8yiZgB75KXIdOBSI6UM_Qp5-b_JKrzbL-7u7ceIl7MXcbSdUH6fWIlVQvSCfmH1vyASIIpOZpJuBqfLjEv5WKoOcxWLVe6cCEoJjiyDXpXfJjMo4gV6EdV6AzJFTqsK3Y5RGEl7zTE62edjKj_fkE1xMwvVUfWetB2O3F9QVm-KQA1pF26zjZBU6yZ9S0HusWtkADGMkibSkRzsDMRYX9Ce-yRfA8whU7p6GYHtjuFBqeW48Vl5xDbCJc5DWOvobBK4Id7TgmY6Jq6QNUOOqhojX7nLJq65qbgagjVsCq-Lpg7WY7LSEL1QxG8NoGLJPNlf8yHSpJmkMdT_53UrDybAEYlhb9dcbcrUMjCPvzf_ZlRainr0-5zbXAvSsPfjwlTVgyuF_BOj9IDrFDYGlR_cebPOM-cJ3TAgU8bw1lB4X4XDPomkfdnB-Wf0tlGTkQtm-Bghaf2LPTQ5v1Mlrad2ef89eD5J2VEfUaJiP-B2-L8wicEuhooMdr0XwpOphfK20W7cVc29L1oqWlntDQoag7vqwdiwrAJBemgXrrjMn5uVJROVJc-YU1WydDUiweTg5_eHOFfQk3jo74egn_q2LtK-8p0bv9bQnO6jUb-o5JwR9nQDVSTNG_Vdw9e5Iu7RN7mCtqdfGw7dlkrPeAcVZXyGufqztBn5cNTQirMv2ysz_lOWuMlGxhiHy5T7x-Sy0vCKXwd-1tdskSu6JTNsf_4jNGqRhdoFDcEQ_qetZ8xM_nm1KB0gNyst81G5ncqhzxI5x1VnUpft4fmR3nhCkBWt5rYA66LGNxELR_rc_dpifpn37MzM5jV2sPcqYW4L6bUhYFkV7i1CRlcTHs9DMHgeZvHiRl_cEEcr_eldNGH353KYWe2YuODAS1Ls_sGf8Nkyui2F8GEXC5Hm66E-ww_N5pgnRxdTW2BiSmiXqfWZaXoqrVjOymLKkQSTFsqj6hiLdtTtbKUxWm-9hYYcycJ9g_n6_nEuR0lHWIbmtazh45c-rBc0F5lz-AJcMBJISJ6EXTAUhl4oQr6yvpHb-9AGohcyh7sa-poqSKU-jWPEGiFzV2Tg18yuESckGRBh5aGBi2UX5KRkWmrwXzdEEIJhr80XlIMc1hjO2SiAe78rc5IcA6Fp6BS8VcEIz3u19khYQhJWvljp6GQs-2_o0woWt0=",
+                "status": null
+              },
+              {
+                "id": "msg_018e4a588bdc7503016b330f74aaa087d0bee7916dff00bf14",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "retrieval",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508404.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 90,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 26,
+              "output_tokens_details": {
+                "reasoning_tokens": 18
+              },
+              "total_tokens": 116
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "not returned",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 1.168
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Look up our current travel policy.",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_069e0d8b72f868fa016b330f751ba887d0915b8b96e94a912f",
+            "access_programs": null,
+            "created_at": 1798508405.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_069e0d8b72f868fa016b330f75573c87d0ad117cea4cdb9770",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw91CorKvhjxndTY4tJ-8xPE7L5dJFZFlRf2ccGiBByFB0rbsF4Dv9VqTPmuUfM35XStGpkHhW8SGq_K1SP8Kr0QRgu2dD5fnQuy94EtTo-Va9KagASD-uLGRRNuTBkjPYW-Q5tXPvcUEBbuxk2_17jSgtZNXf1pG1JEQjvPIvMS7CQSrs3tkKF0NcZDG4KlBbSL6uIDlCEdX7TtJqWqkDfmQvkaTuohMjd6SOblnZATh4Px3SL5G5uwe-cZM-iyYFJGmd7mvty3wHi4IGBGBOGVilSim9TNCC2OVHRXtyc1R6H4DDsKNdIbA3b6taRc96qp_cxxL9Edh4T7G8b1pvyW8VFERX8aXQsPznOfPqSo31cIWZoUXlrtytDBnJMptc2IJ8MRqL2-MkR9lIig7yzBjj_yDycoE9B_9nVRzKfAcYfff76vTPe-2tR-g5gm4fNkOfKMEdFHZoeGjKZ0ZMRS84w5_B-ysVNZpzMjPDRuvPcS-2G8QlE-JEIeG2VZG37x_hZjY-XMrUvXoQxi_cKzmxu9fY4ThTAKLXIns_A5HfbDrhxLuUDXWmQuz3YPMXJnwA508oJFOgpkbYrLChJVvShWmEKyrPPZE4quhL5e5du0TnTt9758gqMB_7JQj-O3m1qm6Y65lSH2fKcwVW10Vzwi9l7GHSepA6otS5L4W7izjGAA-IDeHfa1F5Qdco6rMohmRSj70jMrlnag7BWG8Q4J90Hwg8yciNflYa8lmTPHbWwsexcRpdV6oz1Jx0OcG2liufrCsk6yUtmHM0_LPFWL24VA52YJCm24pZM4fYRiCBgAq-t5BMiwoBrGNODcte4qrBhA7GjC1TOnpAKIHJSKgEAmED9MRHvXaGYUyLU2QoaPK9QdtFv0PYhYGJisGj91opigwhXu5WynBftl48M6utACaSa7oV0f54Y_pvynSFlHsnnAjBg9wtPmVKtThh6SN47lA9RYLsvbkmp3NkTYMBgsnNr7N5CR2FwWyqqaDTSkCDozR3sztkKnJY1CuHpQYunu8F174wwyea1RIpMDQr40xNwrGr_V4ujBc6Atx5u6ffoGe6A2k-BLwBFYMfrv5NHY-MghYot6g6MP3gqaer0UCFJlF7sBYISGjjsdv7w4I-dEFSfeG6BZBIJHRevBkFiCIfoJsC0K9Sp7woEHN2Dn3BAaEMXEHoUFBDPArNoF6BLTbirR1xFA8-HPGgpyfq7VvfTrDxHIT7rkT-6zC5BJ1siaQYuaXvNLm2g7h2mkXWBbPHoienNXH2B1hCorOrQ5nBX2x4lrun0iOOMM2AWLrZCoQKsYuc4PDiWnN027ONdWlQGA9dgsmk2-VTIUnDwHK9yK-W-Gpxvav_95AboqbQJ6HiFdKg0zernS51n29LUVLQnQgPZEOWTMIYtzqtqz1W47JuLVTYs8gZtmN5_GoiGFQcSeKapo8oQOAPGlF69zEUJJPK6Z32knQhPQ9T5RR9UKVEr9fT0rOXtoGatRLOl9KUWK2x0ThROtn1M5zD1ul2vHhYIF999lVQrqFW_tnjwwTGzT0AoP9eJoEqC1056IKcSQ-oMbmEcU0df_9cWMPhiyWPC5_7k77mQJwg_yUkFuZ1Gu11MvyX9huLRTeClUGFexMmvq0a9VK49ki44qM9ycIM3hPXvmmjaVvStJWFlDDXsRCNkuXNAkZvzWFDQbvI20w7cW58I4h30wW6rM9LRGPqehxlcNVqPynI0ScM0A2EdedPQA80Ou6ioGrD83kxRhe49VF_TaGWhOCLwoEHa8mlExOzW22CMvOupWZ6Q3y4SN6jdfsPa4ahXCbvuzAQiXDJfnG795rgViFpFDEnjUuohqtGKfRYTv5p2Vomiuec-RMkRGBw-IR3DbOjqRXJjUuU6ANi5MXf6dZ3_JgFhpG4RnPxUFhNq6UwGZUOwn8E5Iy5YdutltA6JjJowJCPZf6u1ha69Unlypgyiq_Dfkv33Lf2gMgbfa1guWQKlgOlnzZt9by23UZj7DtNK3et8l7-fZLeceD83I_L6FyS5P6GLnKLC4AEitSGsQOSD8mGgRJkwt-Wrx7MlToegF0JhM8ipEoc8gOwJ1ddfSxhj7p7f6rE4aN52gwkUEiISLWSmAZIKJT-FlWJTNDvYwpPsTPDDZ4668prXP-2YEEGzb_HJhYqgOKTadiB3r_a57dnPClwgBjglh9ENr99ml6v_Y38lepLLWYV38cObGzi8RB2nOlPC7ig8Ujswv6W_y6rcgg2au10Lc1dZ5sH43E1oLB6pxLCpZEm12nv70Te_Ah1XLgaJtV7uyKHdXkfB-cEdi80-ae1GuLcTG2jYbrHRWFTS6xHXLWOkmmK37QWEFbigYqmpSAJ9tBjR7gNAI38zrwafyhlhqVyzJXvC9Q8NWUAtZMLePiTv13R_3XjrjPPy87Lb2JCbBI50lGnJXDS7AK4Zoa8pCrv6NPKp-XzLqXoxcorl1URMdXwfnvPDRuQoA-bf1cgLdCIgTXJgnh_TRGgXo_hR4-wb5fk6qcSPo3TRrO_VTBK0q2bbYhKWpXl-DSNRMpDighB7GoHtwJFKH7W7nBLKkmALidh4LzCSGWYwubdM=",
+                "status": null
+              },
+              {
+                "id": "msg_069e0d8b72f868fa016b330f75b35087d080dd4c8c0096fdfd",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "retrieval",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508406.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 84,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 17,
+              "output_tokens_details": {
+                "reasoning_tokens": 9
+              },
+              "total_tokens": 101
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "not returned",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 1.21
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Look up our current travel policy.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "retrieval",
+                "confidence": 0.99,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.01,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.99,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 140,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 140
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.441
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Extract the namespace from namespace=demo.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "fast",
+                "confidence": 1.0,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 1.0,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 141,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 141
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.223
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "Extract the namespace from namespace=demo.",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_055680a8bbcaeea8016b330f76faec87d09d99a89d72263eb4",
+            "access_programs": null,
+            "created_at": 1798508407.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_055680a8bbcaeea8016b330f7733d487d0a96c35639011da93",
+                "summary": [
+                  {
+                    "text": "**Considering extraction routes**\n\nI’m thinking about choosing a route for simple and fast extraction. It’s essential to keep things efficient, so I need to weigh my options carefully. There’s a lot to consider in terms of priorities, so I want to make sure I make the best decision here. Simplicity and speed are key factors for me. Let’s see how this can be done effectively!",
+                    "type": "summary_text"
+                  }
+                ],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw94wj4UiCD6bTu8OZtVacaBS7d6oXUkDASbT2Lg7oySrDfqT1UiXRZP9r1WS8-PdJSPMeftn0CDeGXcmbmiO1ZjiR_9vbVUHnBBpVlkDpOeVK_4ooGlZ0ObK-3R5JM-m-pkLfC6zhn3wbsyC3eo3O1PH-IoZEds1kUX8z0L2ohOWf7JbDon-U8ZxLurYnEe8Deoi8z_LXdRgNDxWWaFcnhlCZqJGPWfqzzCZQ5rphnHvncPSW4phvuB_flWQ8T8_hVJgeZY6_rH0DJIrArl6-u54KHtcpAhcPyJF4BVxT2ZgMaTjPym1uaNyDsHzvt_p_XUM56QgR8HhBj5WK-Pl6Wr614FcA2ifFsXC2RxYC8t6CVvKvodFmgCnM9YOlMKKLjCU_Hh1qYLzqC94w9q6RS2EsrJZNi2EbOjdGda_-yL1cB_xkFK1hfOFPU7OhLpqy0a6aAtuJgP19lUQ6erub_kP0OsI4xoFsx7I5HIg2SxEvuwP98taQ1DVIM_pEF0LdTczxZIoIlctglMmNDTWEBRYlZt4sGOYDgp3JoLBCUSnKYVtTZbZkpJ6Rp1-k-4hQVb469v4BEPfaIqzcfeoOPKEXyRKEPkWf2Y3rnEOEU0J02ngMtIjFw8nZyC2juTgxZPDQSimC_q9fKJCJ7PmqJSeZMeE-9InoYtrKOQWnhOVjBRPz8sgY3zWZDZII-WIcBO5EFeqqRhYzzlTitAJeGJfZCblb-FKXLj3vFsnheIpCmcFnDpTHnwvW2mDONWtqm670v0U4utyVdeGu9ipAkfEH-gQkkJmp1rorPF9slgqrCOFGAdR1vOd2yP6EpXISr09pfc6vHHCrnxtDTGgER_ZFVyU7W2TtNf7_4_kB_pc75N4dAZUP8hxkf4-Li9ltG6DZKGxl7prXsjNAiJGbBSWpry1G7Y2n4BoeDYlp7hDzZy1Q8TQZcGyEXUIHy6bwsm5ZmfI1CNM287DRCDSJrmyep-bVznLWasGULEwcpGpxXr3EuaJ8gES0ix4E9ij-NI-kKEHjQ7GCLDF3_hxV1ivCyjkhLkGPcJj25K_7F15Hb98FleDxOtS78-qvwUXhzXKXbIooUIzvHGa33jEYa9TV6jPHTc9fpiRbHO-lQi5yjBiApNx2aZ_l3tXF-COedNkJ0meJeL8HgOzdU5iy74_bzBSlTngdEgV_elYHf1OrizggSWHsoqK7V9DFeMb6XVG2fk5_f-vZ4w0yPYsIBTMVH7NivzOuMqzTHdsJrQ3VBtZgpds0qOOR-nRMkZQkCjvY2B8-OsBhu_Mduko6mvWgAsthlRYiiF5jM7IY52zDe755CqqEwZp5iVHw9qR8bTRwTbZCDX4_w6jT5YVLU5Edl5bHnW4oWT_d5bU81H0Pq6TY8vicu3i3dB4NCBS06Yq4YuieoPYH2aadGD3x_yJ7W-xEEr7K9HmuhQRxeU1cOvHYkguBGa3HvzQAbrBSoMjKNpY_2X8vcMXombVBzuoE2TylS0NZwhKbYNbpE76W_JzfEpDiI_XDa14-kJrbicR__b28xDO38CeXdphvKMg7PihuTIdELGIkdRve3XlbOCA_5Ex8WOX8ZXs84H0D7p9sDxdNa3W5pNRG8J5tV_5pdXJUocqyTH5gLxojUK6N7FozTF-ZV-79vG2Y6xDfDFKRqAG0DJVnvKUXOv4wKTZmdbpW4tYMcpq-GxXDxw7Zn95jo8wULuEmFEUo1T2yAzDjR0O0N74hfEg6FSftnZff8V1aMJZ1otxQWWh0BAx8iA50Ksy4B9hiEUqp3VSoKpaE6Z_nbo08wZAZv6vnfNzUJauiqgaBCt924lU5BABRNSU1grol7_fuWkzbwmpJ-d8zHY8ysSooerBZ1DAiMroQ9K98IMZsCJTVCwQ6v-1DFvizZaHAxWMpaVwjGh-Ksv9SzDr6gROGU8KzY6VfS2VX_c8AjMeKxA9E-rTWTtlyqhjVq3_bwTBQOCNtOsJkJoiH_COZVmgFeyLgoPn93vKO3W26izhzJugc6IvHgjoE0Ls2OGkxzH0Sdd4VEiyWoG-dnoZlg7CqlXLTfXEWzmXuUxekUBdxvLK8CmugHlGQ9wmgswfFwdurpKHDcIGvFADh0PzUAxU-Pe_IWH5jXesGDDFiHDHesPCfw9Hpuiy-zsjABL7u9lTy-GZu8xlTU17SRcc1oXSABFjdqR7LYw5ByLTOVVjTL2J_8h4RVJx5touJyBJS72k-MpwxC1W9NcR1Y9pbSycEkx1fbEv6vEnvvmRWcxY3dDiVVZl26KccAAjRPZ8m1wrUgoh1Y0klMNzRRb5gruL2TK9Tz3A2Aw7cAWQyqnpof1ny3-_bPjuB1l8ciHKvslzmFSmzkVmqZ--0yYPZ7woKYlAXTuAzXbpRF_H1tmVz7bxr4VyH8lCcJ5GQ2Y2yLgg6ijLbVUyaBI-eSUj3UnBlykXTo8IUs2pfOLYLT6DFJrhvMVqNUlbiWIrg0SEjuKYTkh1E2EutFhQbgLTSLyKbLC767gbFlmD8D1kr_gR5qkWugWFgDZ-cJhH2KITozfq3VAh48qHXn3oIvsa8qRdloVhqP5Wh0Lg-h51T2N5zEa16qFkJTHteuAFlS27bD0ko-kBoWXzsiuaRpLA0rSYVMkZxqy_mdCyw==",
+                "status": null
+              },
+              {
+                "id": "msg_055680a8bbcaeea8016b330f78773887d09df10d96867a4c2b",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "fast",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508408.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 85,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 19,
+              "output_tokens_details": {
+                "reasoning_tokens": 12
+              },
+              "total_tokens": 104
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "returned",
+            "summaries": [
+              "**Considering extraction routes**\n\nI’m thinking about choosing a route for simple and fast extraction. It’s essential to keep things efficient, so I need to weigh my options carefully. There’s a lot to consider in terms of priorities, so I want to make sure I make the best decision here. Simplicity and speed are key factors for me. Let’s see how this can be done effectively!"
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.967
+        },
+        {
+          "endpoint": "/v1/responses",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "이중 리전 장애를 고려한 일관성 보장 알고리즘을 설계해 줘.",
+            "store": false,
+            "max_output_tokens": 512,
+            "reasoning": {
+              "effort": "low",
+              "summary": "auto"
+            },
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only."
+          },
+          "output": {
+            "id": "resp_0fc220219e88972f016b330f78f2b087d0b2e5ace28c5a4896",
+            "access_programs": null,
+            "created_at": 1798508409.0,
+            "error": null,
+            "incomplete_details": null,
+            "instructions": "Choose the workload route based on the request.\n[{\"description\": \"Simple transformation or extraction\", \"value\": \"fast\"}, {\"description\": \"Complex multi-step analysis or design\", \"value\": \"reasoning\"}, {\"description\": \"Requires current internal documents or facts\", \"value\": \"retrieval\"}]\nReturn one label only.",
+            "metadata": {},
+            "model": "gpt-6-luna",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_0fc220219e88972f016b330f79290887d0aec8c0c896099689",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABrMw95O4IBQKyZ1KlSZI6iFINhwbupBmpRDHl8vYzXE2KFXwzYMXKQpV1xgOPfnuGqrLA7ih9LGCL9NdnADcGQMO7YJpUDh3XvVRxIzK20x0ohUfEdd2M9jaWg11M4rkScrPMOINOTnPTHxuYRaLcQqz3nWoqXReg_uSjmFgM1mPB5zew1oAKYf-qM40RgMx0YfBKJCPEMFofcgtb_8PAAjXJhF7uOjcQxpM4T6SMRjTC4Vud_3euMHH54ZzHj9gro40As_srBbKzzS0v6zilSHJix1nh7_s2hBDukV_6gICsq5d0JMhBC0C8Y-BZFm68b9kJBC8Jeac2eIpwaaDXTolDY_01vxWhmCAb6H24egp8EOXPeuW46_tqRRbh_P_cmMqyYQ1Pw5ZeypCFbAIE6uHnPMvfbtzl7sUwu5taB7IRB-qn9DG1tBvvT9zBpMGOHh69581s6YkSQG2Ybza4vvcizd-eaPujyoMCy01Zx6QVBeo0etd_D45-UAVm_XV5DR80Nz7w9Y-r5u7p7BZXeWB6GU5v01r190JZyAj_gx6gvsAF6vT09lZDlrqz9vMJ2vUSZmbdsxvYDXmn7naOmxAZ9QReZ3nysOUqLgL435SYGcKTagUJaVntn6hQcGmmKDQeTJKhJ6Cfp8YUqwz04CujjKnX7uR3KFnnNq43Swf8DT1uQblTeTHjzjRKprpc_2Uzv9LXs_EAXfWoHrwgw3XQJ1c-qTy_Wlwv38bWt0Gpr7hRUZFutH5ThcKcVEBrdtWb-WSeYh8RixwMtnyCZIw5ZJJaHu4gw6Agpc4DpqLRgyVzE1HG92W2oR8O5YraNqMSddKCrpPRgGX-uTmOnYLIgOkoksMz5WAIODh_ctEZ7C4kCPqpo8r_kIbluFc8MbJEaou0D06gH0zyutK7X1h6nuI4Ew6E8NubKfz1uzIGqbg2MmzsUjz9PdS15ZQoFexnBLjB54LoJs9oXeXwDx5guwzrrmyb4rITDwqTEHv9NDa2j_avm8QKpEj8_e5rMeQ7d1l7_q66t01LhhbjyVuRWfGcM69Myz_T1DyfGUVCdQMBEO6SCLh62fRp3St1Ri20m6y93ZYIja2d5DnSs4xdQnOr28Ip8JE0bqphu4Oxxg5gK9diqQ6YN-N3MB-2LdoES0mEVrLVD1io7TAc0wMHUWLHnCEUWGGRWf274AgzQy32BWQoS6-RK8uV5CQaAToZbv9XTcypCmj7K2QsiNA-xKx0c0zaHXgK8z2pp3DKXZv_UerVRzexO3qktShoMGScwML2X_tuUYHEVA8zMlMKmYhxfF5xpg1uSjQoSSfIFSn7Bj6XB70LmMWj_Lna9oXMsddUCKltRF0l_MqBDzYHHWHGGpuKih6HAXDDQdQmmTgrEPChiC_pLchZc5BKtKBfWKiPAdbILIrbqLtjBjne59vazZGFLfS8nXWrOU7ondZbBPBQCQ4kqXoc2Mn2Tf1XWweW4KFjz78kySpXTNlwGxEQ3KqWpx70txMPzbbIYHYO6gGSGbRUEaQbkcZaagUL19V5-akcKmMR70nSbC_sF75_S0-Aryvk26sba6RvHcMfAt138XIf5KorhsPDG_f0jkq01CczMQHL_JaXJy2NUySelFsGS9wiYQHMnJtsqf3f30krwGw5C4_1khR2nFRtfsMRt-BulKKS93Px4Bvw4k3dyWz_ntp9eIVxQAw18kOLY2maK0WS-o7SBeFgECjef1kHIvkLsKXZk04i08kdqzQ_DAiGbf_p8tCE4yZ6YA70304CwUnWQzgRcqXPSk_0pm9LlP-tLBwK785qFGnxdy-PXtB2faD3vDbLh-dY1Mt5xDlL7w5vkEoKLTOU7BrOr3InJAF-JCpwhL6-5Iu_VhBFcXB02jT1wmC33qZaaan3dUMT8LxUVVml4Zq1PINCRssDrv6Zp-51yGG6dFWGpxY-EnZWZQ8wVelIEy90qH_BYDSU29CCh6aZOgEbVNXjGd9vu2j0-GpPc_DXjGaHLIQW5SjnNhK_S9dND5zYScNerIq2tVpjh6uHa5nlee5rV5sSxoRkJH8FwnF-TtK9vbiu03KjVKSWaxJYW1mTe1WdrBKt3TXLAIqz1ntBinbWm5R85WY9qmltTUk1fxXA4DK1W14K7mMSjPx2dMiumOYoCjjac_kqnUyDkvPQwSc3VTGOc-TTqfmnELMjOs29GATZbDe5uaW0oXRvQcNmxKAY09Lm6-avJnuCmNVB_pi1KM977uaTJC_czSHuJKu6hO-vTnWcSofh4ACsLENFUzkJjGwB8KrabqvLwgLjLhMdeGa9hOQfavmRYQXe_jrT5hP5rCX16hD6hJCHtZKb1YLWB4Kj3F2mJW9xo_vHzQX9xOF-hV8dgRcjqHAdMVgbshtIbpPnBPWDJGcF5ES3ENA66vdGqXVWqp-cDwuaoU9w4CY8e2nou-o7z0PSid6yZNCOpkpzR-t-AURBgnSd0Zro-3udFT8oHuyabCOnQ0ZHpVnCXKmdoC5eTEGDU9cnzMLV3EqZrXWQW4BteMFAH6ggg0DxRvzlVULlIRuCH3HNvryx425uCUW4_PXOpIBFicTNyjuaPlaSxQQLp7P17LcLva4VG1CIRuouA1bsS7yuBHYNPMxxhH_KampHlEF8kjASwdLhhjYRbSkGULu2-rcuo862IOSX46luyOUiGtPut",
+                "status": null
+              },
+              {
+                "id": "msg_0fc220219e88972f016b330f798cf887d0a3a4472454811276",
+                "content": [
+                  {
+                    "annotations": [],
+                    "text": "reasoning",
+                    "type": "output_text",
+                    "logprobs": []
+                  }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_p": 0.98,
+            "background": false,
+            "completed_at": 1798508409.0,
+            "conversation": null,
+            "image": {
+              "context_compression": "disabled"
+            },
+            "input_transformations": [],
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "moderation": null,
+            "previous_response_id": null,
+            "prompt": null,
+            "prompt_cache_diagnostics": null,
+            "prompt_cache_key": null,
+            "prompt_cache_options": null,
+            "prompt_cache_retention": "24h",
+            "reasoning": {
+              "context": "all_turns",
+              "effort": "low",
+              "experimental": null,
+              "generate_summary": null,
+              "mode": "standard",
+              "summary": "detailed"
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cached_tokens": null,
+                "cached_tokens_details": null,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                }
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "top_logprobs": 0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 100,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 0
+                }
+              },
+              "output_tokens": 23,
+              "output_tokens_details": {
+                "reasoning_tokens": 15
+              },
+              "total_tokens": 123
+            },
+            "user": null,
+            "billing": {
+              "payer": "openai"
+            },
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "store": false
+          },
+          "reasoning": {
+            "status": "not returned",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.94
+        },
+        {
+          "endpoint": "/v1/decisions",
+          "input": {
+            "model": "gpt-6-luna",
+            "input": "이중 리전 장애를 고려한 일관성 보장 알고리즘을 설계해 줘.",
+            "questions": [
+              {
+                "choices": [
+                  {
+                    "description": "Simple transformation or extraction",
+                    "value": "fast"
+                  },
+                  {
+                    "description": "Complex multi-step analysis or design",
+                    "value": "reasoning"
+                  },
+                  {
+                    "description": "Requires current internal documents or facts",
+                    "value": "retrieval"
+                  }
+                ],
+                "instructions": "Choose the workload route based on the request.",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          },
+          "output": {
+            "answers": [
+              {
+                "choice": "reasoning",
+                "confidence": 0.99,
+                "name": "route",
+                "probabilities": [
+                  {
+                    "probability": 0.01,
+                    "value": "fast"
+                  },
+                  {
+                    "probability": 0.99,
+                    "value": "reasoning"
+                  },
+                  {
+                    "probability": 0.0,
+                    "value": "retrieval"
+                  }
+                ],
+                "type": "choice"
+              }
+            ],
+            "model": "gpt-6-luna",
+            "usage": {
+              "input_tokens": 156,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 156
+            }
+          },
+          "reasoning": {
+            "status": "not exposed by this endpoint",
+            "summaries": []
+          },
+          "error": null,
+          "elapsed_seconds": 0.345
+        }
+      ],
+      "checks": [
+        {
+          "rule": "Example 1: expected decision",
+          "expected": "fast",
+          "actual": "fast",
+          "passed": true
+        },
+        {
+          "rule": "Example 1: Responses workload label",
+          "expected": "fast",
+          "actual": "fast",
+          "passed": true
+        },
+        {
+          "rule": "Example 2: Responses workload label",
+          "expected": "reasoning",
+          "actual": "reasoning",
+          "passed": true
+        },
+        {
+          "rule": "Example 2: expected decision",
+          "expected": "reasoning",
+          "actual": "reasoning",
+          "passed": true
+        },
+        {
+          "rule": "Example 3: expected decision",
+          "expected": "retrieval",
+          "actual": "retrieval",
+          "passed": true
+        },
+        {
+          "rule": "Example 3: Responses workload label",
+          "expected": "retrieval",
+          "actual": "retrieval",
+          "passed": true
+        },
+        {
+          "rule": "Example 4: Responses workload label",
+          "expected": "retrieval",
+          "actual": "retrieval",
+          "passed": true
+        },
+        {
+          "rule": "Example 4: expected decision",
+          "expected": "retrieval",
+          "actual": "retrieval",
+          "passed": true
+        },
+        {
+          "rule": "Example 5: expected decision",
+          "expected": "fast",
+          "actual": "fast",
+          "passed": true
+        },
+        {
+          "rule": "Example 5: Responses workload label",
+          "expected": "fast",
+          "actual": "fast",
+          "passed": true
+        },
+        {
+          "rule": "Example 6: Responses workload label",
+          "expected": "reasoning",
+          "actual": "reasoning",
+          "passed": true
+        },
+        {
+          "rule": "Example 6: expected decision",
+          "expected": "reasoning",
+          "actual": "reasoning",
+          "passed": true
+        }
+      ],
+      "fixture_input": {
+        "questions": [
+          {
+            "choices": [
+              {
+                "description": "Simple transformation or extraction",
+                "value": "fast"
+              },
+              {
+                "description": "Complex multi-step analysis or design",
+                "value": "reasoning"
+              },
+              {
+                "description": "Requires current internal documents or facts",
+                "value": "retrieval"
+              }
+            ],
+            "instructions": "Choose the workload route based on the request.",
+            "name": "route",
+            "type": "choice"
+          }
+        ],
+        "examples": [
+          [
+            "이 문장을 영어로 번역해 주세요. 배포가 끝났습니다.",
+            [
+              {
+                "choice": "fast",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "Compare three GPU scheduling designs for cost and failure isolation.",
+            [
+              {
+                "choice": "reasoning",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "사내 최신 서비스별 온콜 담당자가 누구인가요?",
+            [
+              {
+                "choice": "retrieval",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "Look up our current travel policy.",
+            [
+              {
+                "choice": "retrieval",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "Extract the namespace from namespace=demo.",
+            [
+              {
+                "choice": "fast",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ],
+          [
+            "이중 리전 장애를 고려한 일관성 보장 알고리즘을 설계해 줘.",
+            [
+              {
+                "choice": "reasoning",
+                "name": "route",
+                "type": "choice"
+              }
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "finished_at": "2026-12-29T01:40:10.169261+00:00"
+}
