@@ -12,6 +12,52 @@ These pytest suites exercise the actual OpenAI API against the synthetic data ch
 
 The full run supersedes those coverage gaps by rerunning each repository's complete case list. Existing Actions records describe their original runs.
 
+## Published verification index
+
+All 20 scenarios below passed locally and in GitHub Actions. Each case link opens the judgment and the full textual request and response evidence. The accompanying JSON includes the unabridged API payloads, raw vectors, and all recorded attempts.
+
+[Local evidence for all 20 scenarios](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421)
+
+| Pilot | Action runs | Public reports |
+|---|---|---|
+| Batch API | [CI run](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52428555884) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/batch-api-resumed) · [CI](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1) |
+| Prompt Caching | [CI run](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/prompt-caching-followup) · [CI](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1) |
+| Embeddings | [CI run](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/embeddings) · [CI](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1) |
+| Decisions API | [CI run](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-api) · [CI](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1) |
+| LLM | [CI run](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/llm) · [CI](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1) |
+
+### Scenario results
+
+| Pilot | Case | Scenario | Local | CI | Evidence |
+|---|---:|---|---|---|---|
+| Batch API | 01 | Kubernetes incident checks | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1#case-01) |
+| Batch API | 02 | CI failure routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1#case-02) |
+| Batch API | 03 | Korean release notes | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1#case-03) |
+| Batch API | 04 | Support ticket extraction | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1#case-04) |
+| Prompt Caching | 01 | Service ownership lookup | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-01) |
+| Prompt Caching | 02 | Routing table prompt ordering | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-02) |
+| Prompt Caching | 03 | Log retention prompt length | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-03) |
+| Prompt Caching | 04 | GPU quota update | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-04) |
+| Embeddings | 01 | Cross-language runbook search | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-01) |
+| Embeddings | 02 | Duplicate issue search | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-02) |
+| Embeddings | 03 | Platform request routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-03) |
+| Embeddings | 04 | MCP tool discovery | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-04) |
+| Decisions API | 01 | Incident escalation | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-01) |
+| Decisions API | 02 | Workload routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-02) |
+| Decisions API | 03 | RAG passage reranking | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-03) |
+| Decisions API | 04 | MCP approval review | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-04) |
+| Decisions API | 05 | Issue triage | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-05) |
+| Decisions API | 06 | Decisions versus Responses benchmark | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-06) |
+| LLM | 01 | Python function streaming | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-01) |
+| LLM | 02 | Scheduling inference with reasoning summary | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-02) |
+
+### Preserved earlier results
+
+- [First local Decisions result](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-first-run) records the issue-triage failure. The corrected rule requests reproduction only for bug reports.
+- [First full Batch CI](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52426962147-1) retains the capitalization mismatch reported by the original ticket criterion and the original OpenAI Batch lifecycle. The successful input-matched collection above re-evaluates those same 12 API responses with the corrected criterion.
+- [Separate fresh Batch retry](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52427635560) keeps its own submission and processing history.
+- [First full Prompt Caching CI](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52426963591-1) retains the zero cache reads observed before adding explicit breakpoints. The follow-up confirms cache reuse and changed-suffix writes.
+
 ## Evidence and judgments
 
 - **Batch API** submits all 12 requests, records the job transitions, collects result and error files, and checks each returned answer against scenario-specific rules.
