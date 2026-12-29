@@ -1,0 +1,84 @@
+name: Verify pilot scenarios
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        required: true
+        type: string
+      harness_ref:
+        required: true
+        type: string
+    secrets:
+      openai_api_key:
+        required: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pilot
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jyje/pilot-openai-llm
+          ref: ${{ inputs.harness_ref }}
+          path: harness
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: false
+      - name: Install verification dependencies
+        run: |
+          uv venv
+          uv pip install -r harness/requirements-seed.txt 'pytest>=8,<10'
+      - name: Run live cases and produce complete evidence
+        env:
+          OPENAI_API_KEY: ${{ secrets.openai_api_key }}
+          PILOT_SUITE: ${{ inputs.suite }}
+          PILOT_REPO: ${{ github.workspace }}/pilot
+          PILOT_EVIDENCE: ${{ github.workspace }}/evidence
+        run: .venv/bin/python -m pytest -q --tb=short -p no:cacheprovider harness/verification/test_live.py
+      - name: Upload evidence for every completed test session
+        if: always() && hashFiles('evidence/report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: evidence/
+          retention-days: 14
+  publish:
+    needs: verify
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-evidence
+          path: evidence
+      - name: Publish the immutable report branch
+        working-directory: evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s report.json
+          branch="verification/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git init --initial-branch="$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md report.json
+          git commit -m "docs: retain verification evidence for run $GITHUB_RUN_ID"
+          gh auth setup-git --hostname github.com
+          git push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+          printf '## Permanent evidence\n\n[Report and complete JSON](https://github.com/%s/tree/%s)\n' \
+            "$GITHUB_REPOSITORY" "$branch" >> "$GITHUB_STEP_SUMMARY"
