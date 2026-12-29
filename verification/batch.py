@@ -41,6 +41,18 @@ def prepare(client, module, metadata):
             raise ValueError("Saved Batch input differs from current fixture")
         batch_id = saved["id"]
         metadata["timeline"].append(saved)
+    elif batch_id := os.getenv("PILOT_BATCH_ID"):
+        job = client.batches.retrieve(batch_id)
+        if (
+            job.endpoint != "/v1/responses"
+            or (job.metadata or {}).get("pilot") != "public_verification"
+        ):
+            raise ValueError("Batch does not belong to the public verification suite")
+        saved_input = client.files.content(job.input_file_id).text
+        if requests != [json.loads(line) for line in saved_input.splitlines()]:
+            raise ValueError("Batch inputs differ from the current public fixtures")
+        metadata["resumed_batch_id"] = batch_id
+        metadata["timeline"].append(job.model_dump(mode="json"))
     else:
         payload = "".join(
             json.dumps(row, ensure_ascii=False) + "\n" for row in requests

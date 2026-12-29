@@ -62,6 +62,10 @@ def markdown(report):
         "Earlier runs retain their original evidence."
     )
     if batch := report.get("batch"):
+        if resumed := batch.get("resumed_batch_id"):
+            lines.append(
+                f"Reevaluated Batch `{resumed}` after matching its input file to the checked-in cases."
+            )
         lines.extend(
             [
                 "## Batch lifecycle",

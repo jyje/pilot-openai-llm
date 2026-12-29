@@ -9,6 +9,9 @@ on:
       harness_ref:
         required: true
         type: string
+      batch_id:
+        type: string
+        default: ''
     secrets:
       openai_api_key:
         required: true
@@ -43,6 +46,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.openai_api_key }}
           PILOT_SUITE: ${{ inputs.suite }}
           PILOT_REPO: ${{ github.workspace }}/pilot
+          PILOT_BATCH_ID: ${{ inputs.batch_id }}
           PILOT_EVIDENCE: ${{ github.workspace }}/evidence
         run: .venv/bin/python -m pytest -q --tb=short -p no:cacheprovider harness/verification/test_live.py
       - name: Upload evidence for every completed test session
