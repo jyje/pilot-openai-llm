@@ -1,0 +1,40 @@
+name: OpenAI live inference
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/inference.yml
+      - requirements-seed.txt
+      - verify_inference.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: false
+      - run: |
+          uv venv
+          uv pip install -r requirements-seed.txt
+      - name: Verify GPT-6 Luna and record the API response
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          INFERENCE_REPORT: inference-report.json
+        run: .venv/bin/python verify_inference.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('inference-report.json') != ''
+        with:
+          name: inference-report
+          path: inference-report.json
+          retention-days: 14

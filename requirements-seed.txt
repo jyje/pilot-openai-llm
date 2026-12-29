@@ -1,6 +1,2 @@
-# Dev
 python-decouple
-
-# Core
-langchain-community
-langchain-openai
+openai>=2,<4
