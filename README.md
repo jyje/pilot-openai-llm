@@ -26,3 +26,9 @@ Start JupyterLab and open `main.ipynb`.
 Run `.venv/bin/python verify_inference.py` from the repository root. The script calls the Responses API with a fixed scheduling problem and checks the answer and the API-provided reasoning summary. Set `INFERENCE_REPORT` to a file path to save the JSON result.
 
 The [OpenAI live inference workflow](https://github.com/jyje/pilot-openai-llm/actions/workflows/inference.yml) uses the `OPENAI_API_KEY` Actions secret. The run summary shows the input, reasoning summary, output, expected answer, and token usage. Download `inference-report` for the JSON result.
+
+## Full live verification
+
+[GitHub Actions](https://github.com/jyje/pilot-openai-llm/actions/workflows/live-verification.yml) runs all 2 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
+
+The earlier run covered [scheduling inference only](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
