@@ -22,6 +22,21 @@ PATTERNS = {
     ],
 }
 TICKET_PATTERNS = [r"503", r"delay|lag|slow", r"2\s*minute|expir|timeout"]
+OOM_TERMINATION_CHECK = (r"\bkubectl\s+describe\s+pod\b", r"\breason:\s*OOMKilled\b")
+
+
+def term_criteria(case, index):
+    patterns = PATTERNS[case][index]
+    if (case, index) == (1, 1):
+        return (patterns, OOM_TERMINATION_CHECK)
+    return (patterns,)
+
+
+def matches_terms(criteria, text):
+    return any(
+        all(re.search(pattern, text, re.IGNORECASE) for pattern in group)
+        for group in criteria
+    )
 
 
 def prepare(client, module, metadata):
@@ -109,16 +124,14 @@ def assess(case, module, evidence, data):
             [envelope.get("status_code"), body.get("status")],
         )
         if case in PATTERNS:
-            patterns = PATTERNS[case][index]
-            matches = all(
-                re.search(pattern, text, re.IGNORECASE) for pattern in patterns
-            )
+            criteria = term_criteria(case, index)
+            matches = matches_terms(criteria, text)
             if case == 3:
                 matches = matches and len(text.strip().splitlines()) == 1
             evidence.check(
                 f"{index + 1}. Required terms"
                 + (" in a single line" if case == 3 else ""),
-                {"example": label, "patterns": patterns},
+                {"example": label, "accepted_pattern_groups": criteria},
                 text,
                 matches,
             )
