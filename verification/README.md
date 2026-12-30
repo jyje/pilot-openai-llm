@@ -55,7 +55,7 @@ All 20 scenarios below passed locally and in GitHub Actions. Each case link open
 
 - [First local Decisions result](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-first-run) records the issue-triage failure. The corrected rule requests reproduction only for bug reports.
 - [First full Batch CI](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52426962147-1) retains the capitalization mismatch reported by the original ticket criterion and the original OpenAI Batch lifecycle. The successful input-matched collection above re-evaluates those same 12 API responses with the corrected criterion.
-- [Separate fresh Batch retry](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52427635560) keeps its own submission and processing history.
+- [Separate fresh Batch retry](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52427635560) reached the CI collection cutoff. [Recovery CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) collected the same 12 responses after OpenAI completed the Batch and passed all four scenarios. [Public recovery evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
 - [First full Prompt Caching CI](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52426963591-1) retains the zero cache reads observed before adding explicit breakpoints. The follow-up confirms cache reuse and changed-suffix writes.
 
 ## Representative results
