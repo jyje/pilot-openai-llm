@@ -29,6 +29,8 @@ The [OpenAI live inference workflow](https://github.com/jyje/pilot-openai-llm/ac
 
 ## Full live verification
 
+[Latest successful CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) · [Public report](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
+
 [GitHub Actions](https://github.com/jyje/pilot-openai-llm/actions/workflows/live-verification.yml) runs all 2 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
 The earlier run covered [scheduling inference only](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
