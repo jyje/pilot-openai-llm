@@ -2,22 +2,23 @@
 
 These pytest suites exercise the actual OpenAI API against the synthetic data checked into five pilot repositories. Every run identifies the source and harness commits, reports all planned cases, and records the API payloads, provider responses, and expected versus actual judgments. Only the published JSON includes bulk output such as embedding vectors. The run summary includes the full textual inputs, textual outputs, reasoning summaries when supplied, and evidence calculations.
 
-| Pilot | Live cases | Previous evidence |
-|---|---:|---|
-| [Batch API](https://github.com/jyje/pilot-openai-batch-api/actions) | 4 | [Case 01 preview](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397) |
-| [Prompt Caching](https://github.com/jyje/pilot-openai-prompt-caching/actions) | 4 | [Case 01 preview](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52410137500) |
-| [Embeddings](https://github.com/jyje/pilot-openai-embeddings/actions) | 4 | [Case 01 preview](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52410090139) |
-| [Decisions API](https://github.com/jyje/pilot-openai-decisions-api/actions) | 6 | [Case 06 preview](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141) |
-| [LLM](https://github.com/jyje/pilot-openai-llm/actions) | 2 | [Scheduling inference only](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288) |
+| Pilot | Previous evidence |
+|---|---|
+| [Batch API](https://github.com/jyje/pilot-openai-batch-api/actions) | [Case 01 preview](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397) |
+| [Prompt Caching](https://github.com/jyje/pilot-openai-prompt-caching/actions) | [Case 01 preview](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52410137500) |
+| [Embeddings](https://github.com/jyje/pilot-openai-embeddings/actions) | [Case 01 preview](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52410090139) |
+| [Decisions API](https://github.com/jyje/pilot-openai-decisions-api/actions) | [Case 06 preview](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52421436141) |
+| [LLM](https://github.com/jyje/pilot-openai-llm/actions) | [Scheduling inference only](https://github.com/jyje/pilot-openai-llm/actions/runs/52424287288) |
 
 The full run supersedes those coverage gaps by rerunning each repository's complete case list. Existing Actions records describe their original runs.
 
 ## Published verification index
 
-All 20 scenarios below passed locally and in GitHub Actions. Each case link opens the judgment and the full textual request and response evidence. The accompanying JSON includes the unabridged API payloads, raw vectors, and all recorded attempts.
+The index lists the cases from the latest successful published CI report for each repository. Each case link opens the judgment and the full textual request and response evidence. The accompanying JSON includes the unabridged API payloads, raw vectors, and all recorded attempts.
 
-[Local evidence for all 20 scenarios](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421)
+[Local evidence for the original 20-scenario baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421)
 
+<!-- verification:index:start -->
 | Pilot | Action runs | Public reports |
 |---|---|---|
 | Batch API | [CI run](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) | [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/batch-api-resumed) · [CI](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1) |
@@ -50,6 +51,7 @@ All 20 scenarios below passed locally and in GitHub Actions. Each case link open
 | Decisions API | 06 | Decisions versus Responses benchmark | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-06) |
 | LLM | 01 | Python function streaming | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-01) |
 | LLM | 02 | Scheduling inference with reasoning summary | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-02) |
+<!-- verification:index:end -->
 
 ### Preserved earlier results
 
@@ -93,3 +95,15 @@ PILOT_REPO="$HOME/repo/jyje/pilot-openai-decisions-api" \
 ```
 
 The harness can use the pilot's ignored `.env` when `OPENAI_API_KEY` is absent from the shell environment. GitHub Actions uses the repository secret. The harness sends credentials only to the official OpenAI API endpoint and does not include request headers in reports.
+
+## How the links stay current
+
+The **Sync verification links** workflow runs after a successful **Full live verification** on `main`. It confirms the matching numbered attempt has a public report and that every case passed before updating the marked block in each README. The LLM repository also reconciles the shared index every 15 minutes on GitHub Actions. Manually run **Sync verification links** to refresh it sooner. GitHub can delay scheduled runs.
+
+The workflows use their own repository tokens to write documentation. The shared index reads the other repositories’ public reports. The published report branches are retained per attempt. References outside the managed blocks are permanent citations to the evidence they describe.
+
+## Add a scenario
+
+1. Add a synthetic fixture and notebook to the pilot, with the expected result documented in English and Korean.
+2. Register the case in the verification harness and add its live assertions. Include the actual API request, response, and judgment in its evidence.
+3. Pin the pilot’s **Full live verification** workflow and its harness checkout to the commit with the new case. When the full run passes and publishes its report, the index takes its labels and counts from that report.

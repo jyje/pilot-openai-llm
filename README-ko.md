@@ -1,6 +1,21 @@
+<div align="center">
+
 # Pilot OpenAI LLM
 
-[English](README.md) · [한국어](README-ko.md)
+Python 코드 스트리밍과 일정 추론의 구조화 응답, API의 reasoning 요약을 검증합니다.
+
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [노트북 실행](#노트북-실행) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**2/2** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) · [공개 보고서](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
+<!-- verification:latest:end -->
+
+</div>
 
 [예제 노트북](notebooks/main.ipynb)은 공식 OpenAI Python SDK를 사용해 채팅 응답을 스트리밍합니다. 1부터 10까지 출력하는 Python 함수를 작성해 달라는 한국어 프롬프트를 사용합니다.
 
@@ -28,8 +43,6 @@ JupyterLab을 시작한 후 `main.ipynb`를 엽니다.
 [OpenAI live inference 워크플로](https://github.com/jyje/pilot-openai-llm/actions/workflows/inference.yml)는 Actions의 `OPENAI_API_KEY` Secret을 사용합니다. 실행 요약에서 입력, reasoning 요약, 출력, 기대값, 토큰 사용량을 확인할 수 있습니다. JSON 결과는 `inference-report` 아티팩트에서 받을 수 있습니다.
 
 ## 전체 실제 API 검증
-
-[최신 성공 CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) · [공개 보고서](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
 
 [GitHub Actions](https://github.com/jyje/pilot-openai-llm/actions/workflows/live-verification.yml)에서 2개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
