@@ -1,0 +1,61 @@
+name: Publish current verification links
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        type: string
+        required: true
+      harness_ref:
+        type: string
+        required: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    concurrency:
+      group: verification-links-${{ github.repository }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: docs
+      - uses: actions/checkout@v4
+        with:
+          repository: jyje/pilot-openai-llm
+          ref: ${{ inputs.harness_ref }}
+          path: harness
+          persist-credentials: false
+      - name: Reconcile the published evidence links
+        working-directory: docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PILOT_SUITE: ${{ inputs.suite }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for retry in 1 2 3; do
+            git fetch origin '+refs/heads/main:refs/remotes/origin/main'
+            git switch -C main origin/main
+            python3 ../harness/verification/sync_links.py "$PILOT_SUITE"
+            git add -- README.md README-ko.md
+            if [[ "$PILOT_SUITE" == llm ]]; then
+              git add -- verification/README.md
+            fi
+            if git diff --cached --quiet; then
+              echo 'Verification links are already current.'
+              exit 0
+            fi
+            git commit -m 'docs: refresh current verification links'
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            echo 'Main changed during reconciliation. Retrying with the latest docs.'
+          done
+          exit 1
