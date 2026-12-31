@@ -12,7 +12,7 @@ Stream Python code and verify structured scheduling answers and API-provided rea
 [English](README.md) · [한국어](README-ko.md) · [Run the notebook](#run-the-notebook) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**2/2** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) · [Public report](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
+**2/2** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584/attempts/1) · [Public report](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
 <!-- verification:latest:end -->
 
 </div>

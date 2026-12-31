@@ -19,38 +19,38 @@ The index lists the cases from the latest successful published CI report for eac
 [Local evidence for the original 20-scenario baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421)
 
 <!-- verification:index:start -->
-| Pilot | Action runs | Public reports |
+| Pilot | Latest successful CI | Public report |
 |---|---|---|
-| Batch API | [CI run](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) | [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/batch-api-resumed) · [CI](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1) |
-| Prompt Caching | [CI run](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/prompt-caching-followup) · [CI](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1) |
-| Embeddings | [CI run](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/embeddings) · [CI](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1) |
-| Decisions API | [CI run](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-api) · [CI](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1) |
-| LLM | [CI run](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) | [Local](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/llm) · [CI](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1) |
+| Batch API | [Actions](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52930897554/attempts/1) | [Report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1) · [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/batch-api-resumed) |
+| Prompt Caching | [Actions](https://github.com/jyje/pilot-openai-prompt-caching/actions/runs/52427673281/attempts/1) | [Report](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1) · [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/prompt-caching-followup) |
+| Embeddings | [Actions](https://github.com/jyje/pilot-openai-embeddings/actions/runs/52426963335/attempts/1) | [Report](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1) · [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/embeddings) |
+| Decisions API | [Actions](https://github.com/jyje/pilot-openai-decisions-api/actions/runs/52426964300/attempts/1) | [Report](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1) · [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/decisions-api) |
+| LLM | [Actions](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584/attempts/1) | [Report](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1) · [Local baseline](https://github.com/jyje/pilot-openai-llm/tree/verification/local-d5c9421/llm) |
 
 ### Scenario results
 
-| Pilot | Case | Scenario | Local | CI | Evidence |
-|---|---:|---|---|---|---|
-| Batch API | 01 | Kubernetes incident checks | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1#case-01) |
-| Batch API | 02 | CI failure routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1#case-02) |
-| Batch API | 03 | Korean release notes | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1#case-03) |
-| Batch API | 04 | Support ticket extraction | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1#case-04) |
-| Prompt Caching | 01 | Service ownership lookup | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-01) |
-| Prompt Caching | 02 | Routing table prompt ordering | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-02) |
-| Prompt Caching | 03 | Log retention prompt length | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-03) |
-| Prompt Caching | 04 | GPU quota update | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-04) |
-| Embeddings | 01 | Cross-language runbook search | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-01) |
-| Embeddings | 02 | Duplicate issue search | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-02) |
-| Embeddings | 03 | Platform request routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-03) |
-| Embeddings | 04 | MCP tool discovery | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-04) |
-| Decisions API | 01 | Incident escalation | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-01) |
-| Decisions API | 02 | Workload routing | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-02) |
-| Decisions API | 03 | RAG passage reranking | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-03) |
-| Decisions API | 04 | MCP approval review | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-04) |
-| Decisions API | 05 | Issue triage | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-05) |
-| Decisions API | 06 | Decisions versus Responses benchmark | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-06) |
-| LLM | 01 | Python function streaming | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-01) |
-| LLM | 02 | Scheduling inference with reasoning summary | Passed | Passed | [Input, output and judgment](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-02) |
+| Pilot | Case | Scenario | CI | Evidence |
+|---|---:|---|---|---|
+| Batch API | 01 | Kubernetes incident checks | Passed | [Evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1#case-01) |
+| Batch API | 02 | CI failure routing | Passed | [Evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1#case-02) |
+| Batch API | 03 | Korean release notes | Passed | [Evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1#case-03) |
+| Batch API | 04 | Support ticket extraction | Passed | [Evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1#case-04) |
+| Prompt Caching | 01 | Service ownership lookup | Passed | [Evidence](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-01) |
+| Prompt Caching | 02 | Routing table prompt ordering | Passed | [Evidence](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-02) |
+| Prompt Caching | 03 | Log retention prompt length | Passed | [Evidence](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-03) |
+| Prompt Caching | 04 | GPU quota update | Passed | [Evidence](https://github.com/jyje/pilot-openai-prompt-caching/tree/verification/52427673281-1#case-04) |
+| Embeddings | 01 | Cross-language runbook search | Passed | [Evidence](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-01) |
+| Embeddings | 02 | Duplicate issue search | Passed | [Evidence](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-02) |
+| Embeddings | 03 | Platform request routing | Passed | [Evidence](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-03) |
+| Embeddings | 04 | MCP tool discovery | Passed | [Evidence](https://github.com/jyje/pilot-openai-embeddings/tree/verification/52426963335-1#case-04) |
+| Decisions API | 01 | Incident escalation | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-01) |
+| Decisions API | 02 | Workload routing | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-02) |
+| Decisions API | 03 | RAG passage reranking | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-03) |
+| Decisions API | 04 | MCP approval review | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-04) |
+| Decisions API | 05 | Issue triage | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-05) |
+| Decisions API | 06 | Decisions versus Responses benchmark | Passed | [Evidence](https://github.com/jyje/pilot-openai-decisions-api/tree/verification/52426964300-1#case-06) |
+| LLM | 01 | Python function streaming | Passed | [Evidence](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-01) |
+| LLM | 02 | Scheduling inference with reasoning summary | Passed | [Evidence](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1#case-02) |
 <!-- verification:index:end -->
 
 ### Preserved earlier results

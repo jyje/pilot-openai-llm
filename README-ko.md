@@ -12,7 +12,7 @@ Python 코드 스트리밍과 일정 추론의 구조화 응답, API의 reasonin
 [English](README.md) · [한국어](README-ko.md) · [노트북 실행](#노트북-실행) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**2/2** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584) · [공개 보고서](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
+**2/2** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-llm/actions/runs/52426940584/attempts/1) · [공개 보고서](https://github.com/jyje/pilot-openai-llm/tree/verification/52426940584-1)
 <!-- verification:latest:end -->
 
 </div>
